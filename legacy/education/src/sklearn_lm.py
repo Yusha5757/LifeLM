@@ -14,6 +14,8 @@ import time
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
+import matplotlib.pyplot as plt
+
 
 def demo_one_hot_encoding():
     X_demo = np.array([
@@ -74,12 +76,18 @@ def encode_real_data():
     print("Stored train values:", X_train_encoded.nnz)
     print("Stored validation values:", X_validation_encoded.nnz)
 
-def train_logistic_model():
+def train_logistic_model(context_length):
     train_text, validation_text = load_train_validation_text()
 
-    X_train, y_train = build_supervised_array(train_text, 3)
-    X_validation, y_validation = build_supervised_array(validation_text, 3)
+    X_train, y_train = build_supervised_array(
+    train_text,
+    context_length,
+)
 
+    X_validation, y_validation = build_supervised_array(
+        validation_text,
+        context_length,
+    )
     model = Pipeline([
         (
             "encoder",
@@ -152,7 +160,7 @@ def train_logistic_model():
         project_root
         / "models"
         / "sklearn"
-        / "logreg_context3_baseline.joblib"
+        / "logreg_context{context_length}.joblib"
     )
 
     joblib.dump(model, model_path)
@@ -164,11 +172,11 @@ def train_logistic_model():
     / "outputs"
     / "metrics"
     / "sklearn"
-    / "logreg_context3_baseline.json"
+    / f"logreg_context{context_length}.json"
 )
 
     metrics = {
-        "context_length": 3,
+        "context_length": context_length,
         "train_examples": int(X_train.shape[0]),
         "validation_examples": int(X_validation.shape[0]),
         "model_classes": int(len(classifier.classes_)),
@@ -194,7 +202,7 @@ def load_saved_model():
         project_root
         / "models"
         / "sklearn"
-        / "logreg_context3_baseline.joblib"
+        / f"logreg_context{context_length}.joblib"
     )
 
     model = joblib.load(model_path)
@@ -212,5 +220,175 @@ def load_saved_model():
     print("Probability shape:", probabilities.shape)
 
 
+def generate_text(seed, context_length=5, num_chars=200, random_state=42):
+    project_root = Path(__file__).resolve().parents[1]
+
+    model_path = (
+        project_root
+        / "models"
+        / "sklearn"
+        / f"logreg_context{context_length}.joblib"
+    )
+
+    model = joblib.load(model_path)
+
+    classifier = model.named_steps["classifier"]
+    classes = classifier.classes_
+
+    rng = np.random.default_rng(random_state)
+
+    generated = seed
+
+    for _ in range(num_chars):
+        context = generated[-context_length:]
+
+        X_context = np.array([
+            list(context)
+        ])
+
+        probabilities = model.predict_proba(X_context)[0]
+
+        next_char = rng.choice(
+            classes,
+            p=probabilities,
+        )
+
+        generated += next_char
+
+    return generated
+
+
+def save_generation_samples():
+    project_root = Path(__file__).resolve().parents[1]
+
+    output_path = (
+        project_root
+        / "outputs"
+        / "generated_text"
+        / "sklearn"
+        / "context5_samples.md"
+    )
+
+    seeds = [
+        "machine learning",
+        "gradient descent",
+        "linear regression",
+        "neural network",
+        "attention",
+    ]
+
+    samples = []
+
+    for i, seed in enumerate(seeds):
+     for sample_num in range(3):
+        text = generate_text(
+            seed=seed,
+            context_length=5,
+            num_chars=200,
+            random_state=42 + i * 10 + sample_num,
+        )
+
+        samples.append(
+            f"## Seed: {seed} — Sample {sample_num + 1}\n\n{text}\n"
+        )
+
+    output_path.write_text(
+        "\n".join(samples),
+        encoding="utf-8",
+    )
+
+    print("Generation samples saved to:", output_path)
+
+def inspect_validation_errors(
+    context_length=5,
+    num_errors=15,
+    random_state=42,
+):
+    project_root = Path(__file__).resolve().parents[1]
+
+    model_path = (
+        project_root
+        / "models"
+        / "sklearn"
+        / f"logreg_context{context_length}.joblib"
+    )
+
+    model = joblib.load(model_path)
+
+    _, validation_text = load_train_validation_text()
+
+    X_validation, y_validation = build_supervised_array(
+        validation_text,
+        context_length,
+    )
+
+    y_pred = model.predict(X_validation)
+
+    error_indices = np.flatnonzero(
+        y_pred != y_validation
+    )
+
+    rng = np.random.default_rng(random_state)
+
+    chosen_indices = rng.choice(
+        error_indices,
+        size=min(num_errors, len(error_indices)),
+        replace=False,
+    )
+
+    for index in chosen_indices:
+        context = "".join(X_validation[index])
+        actual = y_validation[index]
+        predicted = y_pred[index]
+
+        print(
+            repr(context),
+            "-> actual:",
+            repr(actual),
+            "| predicted:",
+            repr(predicted),
+        )
+
+
+def save_perplexity_plot():
+    project_root = Path(__file__).resolve().parents[1]
+
+    output_path = (
+        project_root
+        / "outputs"
+        / "figures"
+        / "sklearn"
+        / "perplexity_comparison.png"
+    )
+
+    models = [
+        "Unigram",
+        "Bigram",
+        "LogReg C3",
+        "LogReg C5",
+    ]
+
+    perplexities = [
+        35.6471,
+        17.8046,
+        14.2745,
+        13.5022,
+    ]
+
+    plt.figure(figsize=(8, 5))
+    plt.bar(models, perplexities)
+
+    plt.title("LifeLM Validation Perplexity")
+    plt.ylabel("Perplexity — lower is better")
+
+    plt.tight_layout()
+    plt.savefig(output_path)
+    plt.close()
+
+    print("Plot saved to:", output_path)
+
+
+
+        
 if __name__ == "__main__":
-    load_saved_model()
+    save_perplexity_plot()

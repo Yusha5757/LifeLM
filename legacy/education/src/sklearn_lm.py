@@ -160,7 +160,7 @@ def train_logistic_model(context_length):
         project_root
         / "models"
         / "sklearn"
-        / "logreg_context{context_length}.joblib"
+        / f"logreg_context{context_length}.joblib"
     )
 
     joblib.dump(model, model_path)
@@ -195,7 +195,7 @@ def train_logistic_model(context_length):
 
     print("Metrics saved to:", metrics_path)
 
-def load_saved_model():
+def load_saved_model(context_length):
     project_root = Path(__file__).resolve().parents[1]
 
     model_path = (
@@ -208,9 +208,8 @@ def load_saved_model():
     model = joblib.load(model_path)
 
     X_demo = np.array([
-        ["m", "a", "c"]
-    ])
-
+    list("machine learning"[:context_length])
+])
     prediction = model.predict(X_demo)
     probabilities = model.predict_proba(X_demo)
 

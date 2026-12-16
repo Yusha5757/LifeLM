@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "Meta Response",
+  "type": "object",
+  "required": ["contract_version", "app_version", "git_sha", "mode", "env", "synthetic", "maintenance", "features", "limits", "hardware_id", "release", "disclaimer_version", "server_time"],
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "app_version": {"type": "string"},
+    "git_sha": {"type": "string"},
+    "mode": {"type": "string", "enum": ["local", "public"]},
+    "env": {"type": "string", "enum": ["dev", "staging", "prod"]},
+    "synthetic": {"type": "boolean"},
+    "maintenance": {"type": "boolean"},
+    "features": {
+      "type": "object",
+      "required": ["compare", "diagnostics", "candidates", "answer_options", "int8", "local_experiments"],
+      "additionalProperties": false,
+      "properties": {
+        "compare": {"type": "boolean"},
+        "diagnostics": {"type": "boolean"},
+        "candidates": {"type": "boolean"},
+        "answer_options": {"type": "boolean"},
+        "int8": {"type": "boolean"},
+        "local_experiments": {"type": "boolean"}
+      }
+    },
+    "limits": {"type": "object"},
+    "hardware_id": {"type": "string"},
+    "release": {
+      "type": "object",
+      "required": ["public_launch_approved", "registry_version", "data_version"],
+      "additionalProperties": false,
+      "properties": {
+        "public_launch_approved": {"type": "boolean"},
+        "registry_version": {"type": "string"},
+        "data_version": {"type": ["string", "null"]}
+      }
+    },
+    "disclaimer_version": {"type": "integer"},
+    "server_time": {"type": "string", "format": "date-time"}
+  }
+}

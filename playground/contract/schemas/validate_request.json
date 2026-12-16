@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "Validate Request",
+  "type": "object",
+  "required": ["model_id", "config", "mode"],
+  "additionalProperties": false,
+  "properties": {
+    "model_id": {"type": "string", "pattern": "^[a-z0-9_]{1,40}$"},
+    "config": {"type": "object"},
+    "mode": {"type": "string", "enum": ["single", "compare"]}
+  }
+}

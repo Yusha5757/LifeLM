@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "Error Response",
+  "type": "object",
+  "required": ["error"],
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "details", "request_id"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"},
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "code", "message"],
+            "additionalProperties": false,
+            "properties": {
+              "path": {"type": "string"},
+              "code": {"type": "string"},
+              "message": {"type": "string"},
+              "limit": {"type": ["number", "null"]},
+              "value": {"type": ["string", "number", "null"]}
+            }
+          }
+        },
+        "request_id": {"type": "string"},
+        "retry_after_s": {"type": ["number", "null"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "Prompt Preview Response",
+  "type": "object",
+  "required": ["prompt_text", "prompt_tokens", "effective_context", "output_reservation", "history_tokens_used", "history_turns_dropped", "truncated"],
+  "additionalProperties": false,
+  "properties": {
+    "prompt_text": {"type": "string"},
+    "prompt_tokens": {"type": "integer", "minimum": 0},
+    "effective_context": {"type": "integer", "minimum": 1},
+    "output_reservation": {"type": "integer", "minimum": 0},
+    "history_tokens_used": {"type": "integer", "minimum": 0},
+    "history_turns_dropped": {"type": "integer", "minimum": 0},
+    "truncated": {"type": "boolean"}
+  }
+}

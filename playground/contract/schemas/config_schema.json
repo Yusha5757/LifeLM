@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "Config Schema Response",
+  "type": "object",
+  "required": ["parameters"],
+  "additionalProperties": false,
+  "properties": {
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["class", "group", "label", "help"],
+        "additionalProperties": false,
+        "properties": {
+          "class": {"type": "string", "enum": ["basic", "advanced", "experimental", "display_only", "hidden_operator", "local_only", "hidden_cli", "hidden_private", "unavailable"]},
+          "group": {"type": "string"},
+          "label": {"type": "string"},
+          "help": {"type": "string"},
+          "public_min": {"type": ["number", "null"]},
+          "public_max": {"type": ["number", "null"]},
+          "inert_when": {"type": "object"},
+          "interacts_with": {"type": "array", "items": {"type": "string"}},
+          "units": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

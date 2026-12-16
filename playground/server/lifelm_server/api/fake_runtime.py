@@ -292,11 +292,13 @@ class FakeRuntime(RuntimeService):
 
         # Emit tokens incrementally
         words = text.split()
+        accumulated = ""
         for i, word in enumerate(words):
             if cancel.is_set():
                 return self._make_cancelled_result(pane_id, model_id)
             chunk = word + (" " if i < len(words) - 1 else "")
-            sink.delta(chunk, [hash(chunk) % 16384] if config.get("collect_token_ids") else None, "native", replace_from=0)
+            sink.delta(chunk, [hash(chunk) % 16384] if config.get("collect_token_ids") else None, "native", replace_from=len(accumulated))
+            accumulated += chunk
             time.sleep(0.01 * self._slow_factor)
 
         return PaneResult(

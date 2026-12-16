@@ -91,7 +91,7 @@ async def lifespan(app: FastAPI):
         runtime = FakeRuntime()
     else:
         # RealRuntime will be imported when needed
-        from ..runtime.runtime import RealRuntime
+        from lifelm_server.runtime.runtime import RealRuntime
         runtime = RealRuntime(
             registry_path=settings.LIFELM_REGISTRY_PATH,
             schema_path="playground/registry/registry.schema.json",

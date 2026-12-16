@@ -28,13 +28,27 @@ class FakeRuntime(RuntimeService):
     def __init__(self):
         self.contract_version = "1.0.0"
         self.registry_version = "1.0.0"
+        # Model catalog with both canonical IDs and legacy aliases
         self._models = {
-            "final": {"model_id": "final", "display_name": "FCL-03 Final (default)", "status": "available"},
-            "base": {"model_id": "base", "display_name": "Base Pretrained", "status": "available"},
+            "final": {"model_id": "final", "display_name": "FCL-03 Final (default)", "status": "available", "runtime_alias": "fcl03_final"},
+            "base": {"model_id": "base", "display_name": "Base Pretrained", "status": "available", "runtime_alias": "base"},
+            # Legacy aliases
+            "fcl03_final": {"model_id": "final", "display_name": "FCL-03 Final (default)", "status": "available", "runtime_alias": "fcl03_final"},
+            "fcl03_s075": {"model_id": "base", "display_name": "FCL-03 s075 (fallback)", "status": "available", "runtime_alias": "fcl03_s075"},
+        }
+        # Map legacy aliases to canonical IDs
+        self._alias_map = {
+            "fcl03_final": "final",
+            "fcl03_s075": "base",
         }
         self._fail_model: Optional[str] = None
         self._stall_model: Optional[str] = None
         self._slow_factor = 1.0
+
+        # Load public limits for validation
+        import json
+        with open("playground/contract/public_limits.json") as f:
+            self._public_limits = json.load(f)
 
     def set_fail_model(self, model_id: str) -> None:
         self._fail_model = model_id
@@ -131,14 +145,17 @@ class FakeRuntime(RuntimeService):
         }
 
     def validate(self, model_id: str, config: dict[str, Any], *, mode: str) -> ValidationResult:
-        if model_id not in self._models:
+        # Resolve legacy alias to canonical model ID
+        canonical_id = self._alias_map.get(model_id, model_id)
+        
+        if canonical_id not in self._models:
             return ValidationResult(
                 valid=False,
                 effective_config={},
                 changed_from_default=[],
                 errors=[{"path": "model_id", "code": "unknown_model", "message": f"Unknown model: {model_id}"}],
             )
-        if model_id == self._fail_model:
+        if canonical_id == self._fail_model:
             return ValidationResult(
                 valid=False,
                 effective_config={},
@@ -154,6 +171,17 @@ class FakeRuntime(RuntimeService):
         effective = {**defaults, **config}
         changed = [k for k in effective if effective[k] != defaults.get(k)]
 
+        # Apply public limits
+        _, limit_errors = self._apply_public_limits(effective)
+        if limit_errors:
+            return ValidationResult(
+                valid=False,
+                effective_config=effective,
+                changed_from_default=changed,
+                errors=limit_errors,
+                warnings=[{"code": "deprecated_alias"}] if model_id in ["fcl03_final", "fcl03_s075"] else [],
+            )
+
         return ValidationResult(
             valid=True,
             effective_config=effective,
@@ -161,6 +189,11 @@ class FakeRuntime(RuntimeService):
             errors=[],
             warnings=[{"code": "deprecated_alias"}] if model_id in ["fcl03_final", "fcl03_s075"] else [],
         )
+
+    def _apply_public_limits(self, config: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+        """Apply public limits to config, return (filtered_config, errors)."""
+        from playground.server.lifelm_server.api.exposure import apply_public_limits
+        return apply_public_limits(config, self._public_limits)
 
     def tokenize(self, model_id: str, text: str) -> list[dict[str, Any]]:
         # Simple fake tokenizer - each char = 1 token

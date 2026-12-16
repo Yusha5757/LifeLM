@@ -54,6 +54,17 @@ def apply_public_limits(config: dict[str, Any], limits: dict[str, Any]) -> tuple
             "value": candidate_count,
         })
 
+    # Check temperature
+    temperature = config.get("temperature", 0.0)
+    if temperature > limits.get("temperature_max", 2.0):
+        errors.append({
+            "path": "temperature",
+            "code": "limit_exceeded",
+            "message": f"temperature exceeds limit of {limits['temperature_max']}",
+            "limit": limits["temperature_max"],
+            "value": temperature,
+        })
+
     # Check diagnostic_top_k
     diag_top_k = config.get("collect_top_k", 0)
     if diag_top_k > limits.get("diagnostic_top_k", 10):

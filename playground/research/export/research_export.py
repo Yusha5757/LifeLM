@@ -96,7 +96,7 @@ class ResearchExporter:
             import subprocess
             result = subprocess.run(
                 ["git", "rev-parse", "HEAD"],
-                cwd="/home/knight/LifeLM-Playground-dev",
+                cwd=Path(__file__).resolve().parents[3],
                 capture_output=True, text=True, check=True
             )
             return result.stdout.strip()

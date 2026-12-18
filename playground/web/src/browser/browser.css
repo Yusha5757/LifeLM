@@ -52,3 +52,9 @@
 /* Align the precision control with the Settings workspace content, not the viewport. */
 .browser-app .settings-workspace > .quantization-setting{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 12px;flex:none;border-bottom:0;min-width:0}
 @media(max-width:767px){.browser-app .settings-workspace > .quantization-setting{padding:0 16px 8px}}
+
+.browser-app .model-gate .quantization-setting{padding:0 0 .75rem;border:0}
+.browser-app .quantization-setting select{max-width:100%;min-width:0}
+.browser-app .load-progress progress{display:block;width:100%;margin:0 0 12px}
+.browser-app .storage-notice{display:flex;align-items:center;justify-content:center;gap:12px;flex:none;padding:4px 12px;background:var(--bg-1);border-bottom:1px solid var(--line-2);color:var(--text-2);font-size:13px}
+.browser-app .runtime-details{overflow-wrap:anywhere}

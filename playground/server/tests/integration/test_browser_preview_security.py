@@ -38,5 +38,5 @@ def test_release_inventory_rejects_model_file_and_private_paths(tmp_path):
  (tmp_path/'index.html').write_text('fixture');assert 'index.html' in inventory(tmp_path)
  p=tmp_path/'model.onnx';p.write_text('fixture')
  with pytest.raises(ValueError):inventory(tmp_path)
- p.unlink();(tmp_path/'index.html').write_text('/home/knight/private');
+ p.unlink();(tmp_path/'index.html').write_text('/home/example/private');
  with pytest.raises(ValueError):inventory(tmp_path)

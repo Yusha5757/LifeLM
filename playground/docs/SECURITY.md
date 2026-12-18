@@ -1,5 +1,7 @@
 # Security Documentation
 
+> Historical server security design. See the [static release guide](../../release/README_BROWSER.md) and [security reporting](../../SECURITY.md) for the public release.
+
 ## Threat Model
 
 ### Assets

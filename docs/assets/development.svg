@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="662" viewBox="0 0 520 662" role="img" aria-labelledby="title description">
+<title id="title">LifeLM development journey</title><desc id="description">Eight stages from probability to inference and publication.</desc>
+<rect width="520" height="662" rx="18" fill="#101815"/>
+<g font-family="system-ui, sans-serif">
+<rect x="20" y="18" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="44" font-size="22" font-weight="700" fill="#c4f2d7">Mathematical foundations</text>
+<text x="38" y="67" font-size="17" fill="#e0e8e3">Probability, vectors and conditional prediction</text>
+<path d="M260 83v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="98" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="124" font-size="22" font-weight="700" fill="#c4f2d7">Classical language modeling</text>
+<text x="38" y="147" font-size="17" fill="#e0e8e3">Character counts and logistic regression</text>
+<path d="M260 163v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="178" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="204" font-size="22" font-weight="700" fill="#c4f2d7">Neural language modeling</text>
+<text x="38" y="227" font-size="17" fill="#e0e8e3">Trainable PyTorch embeddings and MLP</text>
+<path d="M260 243v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="258" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="284" font-size="22" font-weight="700" fill="#c4f2d7">Trainable attention</text>
+<text x="38" y="307" font-size="17" fill="#e0e8e3">Byte-level BPE and causal Q, K and V</text>
+<path d="M260 323v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="338" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="364" font-size="22" font-weight="700" fill="#c4f2d7">Transformer development</text>
+<text x="38" y="387" font-size="17" fill="#e0e8e3">Multi-head attention and residual blocks</text>
+<path d="M260 403v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="418" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="444" font-size="22" font-weight="700" fill="#c4f2d7">Scaling and training</text>
+<text x="38" y="467" font-size="17" fill="#e0e8e3">99.6M parameters, pretraining and FCL</text>
+<path d="M260 483v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="498" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="524" font-size="22" font-weight="700" fill="#c4f2d7">Scientific research</text>
+<text x="38" y="547" font-size="17" fill="#e0e8e3">Checkpoint comparisons and interventions</text>
+<path d="M260 563v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="578" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="604" font-size="22" font-weight="700" fill="#c4f2d7">Inference and publication</text>
+<text x="38" y="627" font-size="17" fill="#e0e8e3">ONNX, browser inference and public artifacts</text>
+</g>
+</svg>

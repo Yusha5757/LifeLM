@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="502" viewBox="0 0 520 502" role="img" aria-labelledby="title description">
+<title id="title">LifeLM decoder computation</title><desc id="description">A token selected at the output becomes part of the prefix for the next decoding step.</desc>
+<rect width="520" height="502" rx="18" fill="#101815"/>
+<g font-family="system-ui, sans-serif">
+<rect x="20" y="18" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="44" font-size="22" font-weight="700" fill="#c4f2d7">Input text</text>
+<text x="38" y="67" font-size="17" fill="#e0e8e3">Byte-level BPE maps text to token IDs</text>
+<path d="M260 83v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="98" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="124" font-size="22" font-weight="700" fill="#c4f2d7">Token embeddings</text>
+<text x="38" y="147" font-size="17" fill="#e0e8e3">Each ID selects a 640-dimensional vector</text>
+<path d="M260 163v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="178" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="204" font-size="22" font-weight="700" fill="#c4f2d7">16 residual decoder blocks</text>
+<text x="38" y="227" font-size="17" fill="#e0e8e3">RMSNorm, causal RoPE attention and SwiGLU</text>
+<path d="M260 243v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="258" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="284" font-size="22" font-weight="700" fill="#c4f2d7">Final RMSNorm</text>
+<text x="38" y="307" font-size="17" fill="#e0e8e3">Normalize the representation at each position</text>
+<path d="M260 323v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="338" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="364" font-size="22" font-weight="700" fill="#c4f2d7">Vocabulary projection</text>
+<text x="38" y="387" font-size="17" fill="#e0e8e3">Untied output head emits 16,384 logits</text>
+<path d="M260 403v13m-5-5 5 5 5-5" fill="none" stroke="#8bd8aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="418" width="480" height="64" rx="10" fill="#1b2922" stroke="#526e60"/>
+<text x="38" y="444" font-size="22" font-weight="700" fill="#c4f2d7">Token selection</text>
+<text x="38" y="467" font-size="17" fill="#e0e8e3">Select a token and repeat until a stop condition</text>
+</g>
+</svg>

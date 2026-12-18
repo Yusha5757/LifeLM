@@ -1,5 +1,7 @@
 # LifeLM static browser deployment
 
+The public [LifeLM Playground](https://lifelm.vercel.app/playground) runs the verified static build.
+
 The verified release target is the Vite static build plus a catalog, compact model manifests and published research aggregates. The application downloads the selected graph, external weight tensor data and tokenizer directly from Hugging Face. Vercel receives the static frontend, metadata and pinned ONNX Runtime Web files.
 
 ## Build and stage

@@ -15,3 +15,9 @@ The three public archival branches retain the original development order, messag
 The Week 3 recovery commits use their actual creation date. The original v0.1 working tree showed whole-file line-ending changes in the educational Python source. The surviving v0.2 staged and working snapshots carry the material differences. Source from the final engineering repair lives outside the historical paths on `main`.
 
 See the [learning journey](learning-journey.md) for the implementation at each stage.
+
+## Source available without switching branches
+
+The [exact staged decoder](../legacy/education/snapshots/week3-staged-transformer.py), its [later working revision](../legacy/education/lifelm_v02_week_3/transformer.py) and the [verified release model](../lifelm_v02_week_3/transformer.py) are available side by side. The original [NumPy attention notes](../legacy/education/src/attention-math.md) and the surviving [early supervised training loop](../legacy/education/lifelm_v02_week_3/train_sft.py) link the educational code to later model development.
+
+The [training and research inventory](../legacy/campaigns/) now spans pretraining recovery, FCL-01 through FCL-04 R5, historical loss diagnostics, generation and query studies, and the supplementary evaluation implementation. Identical content and equivalent Python syntax were checked before selecting snapshots. Intermediate packed copies, generated outputs, private data and uncertain redistribution candidates remain in the historical source directories. The archive records code provenance and the available investigation methods. Full training environments and raw research inputs remain outside the public release.

@@ -1217,13 +1217,13 @@
     },
     {
       "model_id": "s075",
-      "display_name": "FCL-03 s075 (fallback)",
+      "display_name": "s075 (fallback)",
       "family": "lifelm-v02-transformer",
       "stage": "post_training",
       "parameter_count": 99631744,
       "context_ceiling": 2048,
       "precision": "fp32",
-      "description": "Fallback model from FCL-04 GPU campaign at step 75%.",
+      "description": "Historical fallback checkpoint with unresolved training step and lineage.",
       "size": 398542040,
       "source_status": "available",
       "checkpoint_sha256": "8a3a385de051997bebb3c63243babf4081aff70c0da6ad394a284fb0562a0940"

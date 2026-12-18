@@ -1,5 +1,7 @@
 # Deployment Guide
 
+> Historical FastAPI and Caddy deployment guide. The [public Vercel release](../../release/README_BROWSER.md) serves a static browser build.
+
 ## Overview
 
 This document summarizes deployment procedures. For detailed operations, see [RUNBOOK.md](RUNBOOK.md).

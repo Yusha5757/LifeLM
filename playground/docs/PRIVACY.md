@@ -1,5 +1,7 @@
 # Privacy Policy
 
+> This document covers the older server prototype. The [current browser application](https://lifelm.vercel.app/about#privacy) processes generated prompts on the visitor’s device and fetches model assets from Hugging Face.
+
 **Effective Date:** 2026-12-17
 **Version:** 1.0
 

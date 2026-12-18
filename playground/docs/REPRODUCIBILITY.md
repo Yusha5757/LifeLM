@@ -1,8 +1,10 @@
 # Reproducibility Guide
 
+> Historical server and artifact-build notes. Follow the [current reproducibility guide](../../docs/reproducibility.md) for released dependencies, tests and published aggregate verification.
+
 ## Overview
 
-This document describes how to reproduce all evaluation results, model conversions, and inference behavior for LifeLM.
+These procedures were developed for an earlier server and artifact environment. Historical experiment inputs require separate authorization.
 
 ## Pinned Dependencies
 

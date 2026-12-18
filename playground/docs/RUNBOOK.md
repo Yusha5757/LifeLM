@@ -1,5 +1,7 @@
 # LifeLM Research Playground - Runbook
 
+> This runbook describes the retained local server prototype. Follow the [static deployment guide](../../release/README_BROWSER.md) for the public browser build.
+
 **Version:** 1.0
 **Last Updated:** 2026-12-17
 **Target:** Oracle Cloud Always Free ARM VM (2 OCPU, 12 GB RAM)

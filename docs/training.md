@@ -9,3 +9,5 @@ python -m tools.train_synthetic
 ```
 
 Continue pretraining to adapt next-token likelihood on additional text. For supervised fine-tuning, define the response boundary and assign shifted labels before applying the answer mask. Log answer-content and EOS loss separately. Keep held-out cases fixed across arms and evaluate both strict generation and candidate likelihood. The [historical loss audit](../research/data/S15_historical_training_loss_audit.json) describes what was observed in LifeLM's own experiments.
+
+The archives also expose the [early supervised training loop](../legacy/education/lifelm_v02_week_3/train_sft.py), [pretraining resumption](../legacy/campaigns/pretraining_resume/), [FCL-02 loss diagnostics](../legacy/campaigns/fcl02/diagnostics/) and [FCL-03 training core](../legacy/campaigns/fcl03/). See the [campaign inventory](../legacy/campaigns/) for the relationship between recovered snapshots and their historical inputs.

@@ -46,3 +46,5 @@ Training-era debugging led into causal interventions, matched checkpoint evaluat
 ## From checkpoints to a usable system
 
 Native inference made loading, cache-aware decoding and sampling inspectable. Browser deployment then needed a different artifact format and runtime. ONNX graphs and external tensor data let a worker execute the network, while hash-checked catalogs bind the tokenizer, graph and weight identities. The final engineering work added separate Playground and Compare settings, browser generation, precision selection and a research view. All 17 checkpoint identities are represented across four storage formats. See [checkpoint details](checkpoints.md), [inference](inference.md) and [historical recovery](development-history.md).
+
+The exact [staged Transformer file](../legacy/education/snapshots/week3-staged-transformer.py) is also available directly in the main checkout. The educational [attention mathematics notes](../legacy/education/src/attention-math.md) and the later [historical loss diagnostics](../legacy/campaigns/fcl02/diagnostics/) preserve the progression from matrix operations to debugging a supervised objective.

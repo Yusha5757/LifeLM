@@ -5,7 +5,7 @@ FCL03 Final is the default checkpoint. All entries share the same architecture a
 | Model ID | Stage | Registry description |
 | --- | --- | --- |
 | `final` | post_training | Selected default checkpoint. |
-| `s075` | post_training | Fallback model from FCL-04 GPU campaign at step 75%. |
+| `s075` | post_training | Historical fallback checkpoint with unresolved training step and lineage. |
 | `base` | pretraining | Selected pretrained Base checkpoint. |
 | `early_pretrain` | pretraining | Earlier standalone pretrained best. |
 | `colab_pretrain` | pretraining | Earlier Colab pretrained best. |

@@ -1,5 +1,7 @@
 # API Documentation
 
+> Historical FastAPI contract. The [live browser application](https://lifelm.vercel.app/playground) runs inference in a client worker. See the [current browser guide](../../docs/inference.md#browser).
+
 **Contract Version:** 1.0.0
 **Base URL:** `https://api.lifelm.example.com/v1`
 

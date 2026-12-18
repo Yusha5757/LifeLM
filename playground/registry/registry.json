@@ -73,10 +73,10 @@
       "model_id": "s075",
       "runtime_alias": "fcl03_s075",
       "eval_id": "s075",
-      "display_name": "FCL-03 s075 (fallback)",
+      "display_name": "s075 (fallback)",
       "family": "lifelm-v02-transformer",
       "stage": "post_training",
-      "description": "Fallback model from FCL-04 GPU campaign at step 75%.",
+      "description": "Historical fallback checkpoint with unresolved training step and lineage.",
       "architecture": "LifeLMGPT",
       "parameter_count": 99631744,
       "arch_config": {

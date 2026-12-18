@@ -1,5 +1,7 @@
 # Usage Guide
 
+> Historical controls for the server prototype. See the [browser guide](../../docs/inference.md#browser) for the current Playground and Compare experience.
+
 Complete reference for all controls in the LifeLM Research Playground.
 
 ## Configuration Controls

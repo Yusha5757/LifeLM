@@ -6,6 +6,8 @@ The [native inference package](../lifelm_v02_week_3/inference/) preserves cache,
 
 ## Browser
 
+[Open the live LifeLM Playground](https://lifelm.vercel.app/playground).
+
 From the repository root, with Node 22, npm and Python 3.12:
 
 ```bash
@@ -17,3 +19,5 @@ VITE_BROWSER_APP=true VITE_PRIVATE_BROWSER=false npm --prefix playground/web run
 ```
 
 The built frontend is in `playground/web/dist`. Its default catalog is empty. The reviewed catalog, browser manifests and published research payload are staged through [the browser release process](../release/README_BROWSER.md). The public site uses a static Vercel deployment and obtains weights directly from Hugging Face. Each tab uses its device for compute. Large variants and compare runs require enough available memory for weights, runtime state and the KV cache.
+
+The [hosted Playground screenshot](assets/playground-hosted.png) shows a completed generation from the real Final INT4 checkpoint.

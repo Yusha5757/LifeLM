@@ -13,3 +13,5 @@ The original and supplementary evaluation campaigns compared 17 historical check
 | Historical loss | Approximately 74% of one observed combined-loss improvement came from EOS. See [Table S15](../research/data/S15_historical_training_loss_audit.json) for the run scope and method. |
 
 Intervention findings concern the tested model, prompts and interventions. Candidate likelihood measures teacher-forced preferences among alternatives. The small model's free-form generations remain unreliable. The [validation guide](evaluation.md) repeats aggregate checks from the published records.
+
+[Paper PDF](https://zenodo.org/records/25364437/files/LifeLM_Yusha_Ali_Paper.pdf?download=1) · [Supplement PDF](https://zenodo.org/records/25364437/files/LifeLM_Yusha_Ali_Supplement.pdf?download=1) · [Figures](../research/figures/) · [Supplementary evaluation implementation](../legacy/campaigns/supplementary/)

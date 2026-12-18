@@ -37,11 +37,11 @@ MODEL_REGISTRY = {
         "description": "Default LifeLM v0.2 model after FCL-03 post-training campaign",
     },
     "fcl03_s075": {
-        "name": "FCL-03 s075",
+        "name": "s075",
         "checkpoint_path": "independent-research/FCL-04-GPU/attachments/FCL04_S075_NATIVE.pt",
         "checkpoint_sha256": FCL03_S075_CHECKPOINT_SHA256,
         "weights_sha256": FCL03_S075_WEIGHTS_SHA256,
-        "description": "Fallback model from FCL-04 GPU campaign at step 75%",
+        "description": "Historical fallback checkpoint with unresolved training step and lineage",
     },
 }
 

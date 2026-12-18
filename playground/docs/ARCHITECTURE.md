@@ -1,5 +1,7 @@
 # Architecture Documentation
 
+> Historical single-VM server design. The [current browser build](../../docs/inference.md#browser) uses a static frontend and ONNX Runtime Web. See [model architecture](../../docs/architecture.md) for the decoder.
+
 ## Overview
 
 LifeLM Research Playground is a single-process, single-VM web application for interactive scientific exploration of the LifeLM language model.

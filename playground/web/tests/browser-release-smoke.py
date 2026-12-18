@@ -80,7 +80,7 @@ def normal(context):
         page.get_by_role('checkbox', name='Calculator').check()
         page.locator('#prompt').fill('What is 37 × 24?')
         page.get_by_role('button', name=re.compile('^Send')).click()
-        expect(page.locator('.transcript').get_by_text('888', exact=True)).to_be_visible()
+        expect(page.locator('.transcript .computed').get_by_text('37 × 24 = 888', exact=True)).to_be_visible()
         page.get_by_role('button', name='Clear', exact=True).click()
         expect(page.locator('.transcript .turn')).to_have_count(0)
         page.get_by_role('button', name='Toggle sessions').click()
@@ -116,6 +116,12 @@ def normal(context):
         for pane in (panes.nth(0), panes.nth(1)):
             expect(pane.get_by_text(re.compile('native.*INT4 weights'))).to_be_visible()
         print('Real Final versus Base Compare with independent settings passed', flush=True)
+        page.get_by_role('button', name=re.compile('^Ready')).click()
+        dialog = page.get_by_role('dialog', name='Runtime status')
+        dialog.get_by_role('button', name='Clear cache', exact=True).click()
+        expect(dialog.get_by_text('0 cached identities')).to_be_visible()
+        expect(page.get_by_role('button', name='No model loaded')).to_be_visible()
+        print('Persistent cache clearing passed', flush=True)
     assert not errors, errors
 
 

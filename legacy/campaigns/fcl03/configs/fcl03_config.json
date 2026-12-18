@@ -1,0 +1,245 @@
+{
+  "schema_version": "fcl03-config-1.0.0",
+  "campaign_id": "FCL-03-GPU",
+  "created_utc": "2026-12-12",
+  "campaign": {
+    "profile": "original_11h",
+    "total_budget_minutes": 660,
+    "startup_minutes": 15,
+    "training_target_minutes": 576,
+    "final_evaluation_minutes": 33,
+    "export_minutes": 12,
+    "hard_deadline_minutes": 660,
+    "training_deadline_minute": 615,
+    "final_eval_deadline_minute": 648,
+    "checkpoint_every_updates": 50,
+    "durable_every_updates": 250,
+    "heartbeat_seconds": 30,
+    "tier_b_times_minutes": [75, 135, 195, 255, 315, 375, 435, 495, 555, 615],
+    "tier_c_times_minutes": [135, 255, 375, 495],
+    "fallback_eligible_window_minutes": [255, 375],
+    "consolidation_minute": 495
+  },
+  "model": {
+    "config": {
+      "vocab_size": 16384,
+      "d_model": 640,
+      "num_heads": 10,
+      "transformer_blocks": 16,
+      "context_length": 2048
+    },
+    "expected_parameter_count": 99631744,
+    "base_sha256": "8e8f1ae077abeb1a9604f8bfe16239a4ffec9551844b72fd7cd6de4f0cb44de0",
+    "tokenizer_sha256": "157139295bf7fc4c8e6251bc1517e1ca90ea1fe869956d67f3bf72bc429891ec",
+    "eos_token_id": 0,
+    "native_context_length": 2048
+  },
+  "serialization": {
+    "user_prefix": "User:",
+    "assistant_prefix": "Assistant:",
+    "turn_separator": "\n",
+    "answer_leading_space": true,
+    "history_max_turns": 2,
+    "max_sequence_tokens": 1024,
+    "canonical_example": "User: What is overfitting?\nAssistant: Overfitting happens when a model learns its training data too closely and performs poorly on new examples."
+  },
+  "objective": {
+    "primary": {"sft": 0.70, "replay": 0.30, "prose": 0.0},
+    "fallback": {"sft": 0.45, "replay": 0.30, "prose": 0.25},
+    "protected_replay": 0.40,
+    "protected": {"sft": 0.35, "replay": 0.40, "prose": 0.25},
+    "prose_free": {"sft": 0.60, "replay": 0.40, "prose": 0.0},
+    "coefficient_tolerance": 1e-9
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "betas": [0.9, 0.95],
+    "eps": 1e-8,
+    "weight_decay_matrix": 0.1,
+    "weight_decay_other": 0.0,
+    "grad_clip": 1.0,
+    "peak_lr": 3e-5,
+    "floor_lr": 3e-6,
+    "warmup_fraction": 0.05,
+    "warmup_cap_updates": 250,
+    "retention_lr_multiplier": 0.5
+  },
+  "distributed": {
+    "world_size": 2,
+    "backend_cuda": "nccl",
+    "backend_cpu": "gloo",
+    "sft_global_batch_sequences": 64,
+    "sft_microbatch_per_gpu": 8,
+    "sft_accum_steps": 4,
+    "replay_windows_global": 6,
+    "replay_windows_per_domain": 2,
+    "replay_window_targets": 512,
+    "prose_windows_global": 4,
+    "prose_window_targets": 512
+  },
+  "context": {
+    "training_context_candidates": [512, 1024],
+    "default_training_context": 512,
+    "native_inference_context": 2048,
+    "calibration_updates": 20
+  },
+  "data": {
+    "answer_token_mixture": {
+      "conversational": 0.35,
+      "everyday_knowledge": 0.28,
+      "ml_explanation": 0.12,
+      "contextual_comprehension": 0.15,
+      "semantic_inference": 0.10
+    },
+    "capability_codes": ["conversational", "everyday_knowledge", "ml_explanation", "contextual_comprehension", "semantic_inference"],
+    "replay_domains": ["math", "ml", "english"],
+    "global_sft_reuse_cap_epochs": 3.5,
+    "ml_capability_reuse_cap_epochs": 3.0,
+    "sampling_policy": "gemini-ml-only-v1",
+    "per_source_reuse_caps": {
+      "HuggingFaceTB/smol-smoltalk": 3.0,
+      "HuggingFaceTB/everyday-conversations-llama3.1-2k": 3.5,
+      "databricks/databricks-dolly-15k": 3.5,
+      "win-wang/Machine_Learning_QA_Collection": 3.0,
+      "rajpurkar/squad": 3.5,
+      "OpenAssistant/oasst1": 3.5,
+      "allenai/soda": 3.0,
+      "wikimedia/wikipedia/20231101.simple": 2.0,
+      "allenai/quac": 3.0,
+      "hotpotqa/hotpot_qa": 3.0,
+      "esnli/esnli": 3.0,
+      "Anthropic/hh-rlhf": 3.0,
+      "stackexchange/conceptual-ml": 3.0,
+      "stackexchange/everyday-knowledge": 3.0,
+      "allenai/WildChat-1M": 3.0
+    },
+    "per_example_reuse_cap": 4,
+    "max_ml_examples_per_concept": 15,
+    "replay_reuse_cap_epochs": 3.0,
+    "prose_reuse_cap_epochs": 2.0,
+    "source_mixture": {
+      "conversational": {
+        "HuggingFaceTB/smol-smoltalk": 0.3575,
+        "OpenAssistant/oasst1": 0.0975,
+        "Anthropic/hh-rlhf": 0.195,
+        "allenai/WildChat-1M": 0.35
+      },
+      "everyday_knowledge": {
+        "HuggingFaceTB/smol-smoltalk": 0.14,
+        "OpenAssistant/oasst1": 0.04,
+        "databricks/databricks-dolly-15k": 0.08,
+        "Anthropic/hh-rlhf": 0.14,
+        "stackexchange/everyday-knowledge": 0.60
+      },
+      "ml_explanation": {
+        "HuggingFaceTB/smol-smoltalk": 0.55,
+        "OpenAssistant/oasst1": 0.10,
+        "Anthropic/hh-rlhf": 0.10,
+        "stackexchange/conceptual-ml": 0.25
+      },
+      "contextual_comprehension": {
+        "rajpurkar/squad": 0.12,
+        "databricks/databricks-dolly-15k": 0.08,
+        "allenai/quac": 0.35,
+        "hotpotqa/hotpot_qa": 0.45
+      },
+      "semantic_inference": {
+        "databricks/databricks-dolly-15k": 0.05,
+        "HuggingFaceTB/smol-smoltalk": 0.10,
+        "esnli/esnli": 0.85
+      }
+    },
+    "answer_length": {
+      "overall_median_min": 24,
+      "overall_median_max": 28,
+      "ml_min_tokens": 20,
+      "ml_max_tokens": 75,
+      "substantive_min_tokens": 10,
+      "short_bucket_tokens": [3, 7],
+      "max_short_bucket_fraction": 0.05,
+      "max_answer_tokens": 140
+    },
+    "start_fourgram_concentration_cap": 0.015,
+    "replay_val_tokens_per_domain": 30000,
+    "replay_train_tokens_per_domain": 8000000,
+    "prose_train_tokens": 9500000,
+    "prose_val_tokens": 30000,
+    "panel": {
+      "continuation_examples": 200,
+      "generation_prompts": 40,
+      "forced_prefix_prompts": 12,
+      "closed_loop_conversations": 12,
+      "closed_loop_user_turns": 5,
+      "deterministic_factual_checks": 16
+    }
+  },
+  "controller": {
+    "retention": {
+      "formal_gate_max_drift": 0.05,
+      "severe_drift": 0.055,
+      "early_warning_band_low": 0.042,
+      "early_warning_band_high": 0.055,
+      "early_warning_single": 0.048,
+      "max_observation_age_minutes": 75,
+      "confirmation_min_tokens": 30000
+    },
+    "overfit": {
+      "deterioration_nats": 0.05,
+      "consecutive_checks": 2,
+      "min_reuse_epochs": 2.0
+    },
+    "degeneration": {
+      "repeat_fourgram_rate": 0.30,
+      "premature_eos_rate": 0.20,
+      "nonterminal_eos_probability": 0.05,
+      "consecutive_checks": 2,
+      "min_worsening": 0.05
+    },
+    "fallback": {
+      "min_applied_answer_targets": 2500000,
+      "min_continuation_observations": 2,
+      "max_base_relative_improvement": 0.12,
+      "max_retention_drift": 0.038,
+      "min_remaining_minutes": 60
+    },
+    "amp": {"max_consecutive_skips": 6},
+    "deadline": {"min_minutes_to_start_new_eval": 12, "min_minutes_to_save": 6},
+    "intervention_limits": {
+      "retention_protection": 1,
+      "fallback_transition": 1,
+      "rollback": 1,
+      "consolidation": 1,
+      "optimizer_reset_for_fallback": 1
+    }
+  },
+  "evaluation": {
+    "retention_tokens_per_domain": 30000,
+    "generation_max_new_tokens": 96,
+    "generation_temperature": 0.0,
+    "forced_prefix_tokens": [0, 1, 4],
+    "final_candidates_max": 4,
+    "blend_alphas": [0.15, 0.30],
+    "final_retention_gate": 0.05,
+    "min_nonpadding_tokens": 0
+  },
+  "paths": {
+    "train_tokens": "prepared_data/sft_train.tokens.bin",
+    "train_offsets": "prepared_data/sft_train.offsets.npy",
+    "train_answer_start": "prepared_data/sft_train.answer_start.npy",
+    "train_capability": "prepared_data/sft_train.capability.npy",
+    "train_source": "prepared_data/sft_train.source.npy",
+    "train_meta": "prepared_data/sft_train.meta.jsonl.gz",
+    "validation_tokens": "prepared_data/sft_validation.tokens.bin",
+    "validation_offsets": "prepared_data/sft_validation.offsets.npy",
+    "validation_answer_start": "prepared_data/sft_validation.answer_start.npy",
+    "validation_capability": "prepared_data/sft_validation.capability.npy",
+    "validation_source": "prepared_data/sft_validation.source.npy",
+    "validation_meta": "prepared_data/sft_validation.meta.jsonl.gz",
+    "replay_dir": "prepared_data/replay",
+    "prose_tokens": "prepared_data/prose/prose_train.bin",
+    "prose_val_dir": "prepared_data/prose",
+    "panel_dir": "evaluation/panels",
+    "tokenizer": "prepared_data/tokenizer.json",
+    "base_checkpoint": "base.pt"
+  }
+}

@@ -2,7 +2,7 @@
 
 **From character frequencies to a 99.6-million-parameter language model and a study of how it uses context.**
 
-**Yusha Ali** built LifeLM at age 17 as his first independent machine learning and research project. It started with conditional probability and a simple question about which character comes next. It grew into a language model trained from scratch, a collection of historical checkpoints, an independent report on causal interventions, and a Playground that runs the model in a browser.
+LifeLM is an independent language modeling and research project centered on a 99.6-million-parameter decoder-only Transformer trained from scratch. It encompasses language modeling from first principles, historical checkpoint development, mechanistic interpretability, causal interventions and local browser inference.
 
 [![Source release](https://img.shields.io/badge/release-v0.2.0-28784f)](https://github.com/Yusha5757/LifeLM/releases/tag/v0.2.0)
 [![LifeLM checks](https://github.com/Yusha5757/LifeLM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Yusha5757/LifeLM/actions/workflows/ci.yml)

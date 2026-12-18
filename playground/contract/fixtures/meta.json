@@ -1,0 +1,16 @@
+{
+  "_fixture": "synthetic",
+  "contract_version": "1.0.0",
+  "app_version": "0.2.0-dev",
+  "git_sha": "0000000",
+  "mode": "public",
+  "env": "staging",
+  "synthetic": true,
+  "maintenance": false,
+  "features": {"compare": true, "diagnostics": true, "candidates": true, "answer_options": true, "int8": false, "local_experiments": false},
+  "limits": {"request_body_bytes": 65536, "input_chars": 2000, "history_turns": 6, "history_chars": 4000, "panes_max": 2, "max_new_tokens": 160, "time_limit_s": 60, "effective_context": 2048, "candidate_count": 2, "answer_options_count": 4, "answer_option_chars": 200, "logit_bias_entries": 16, "token_list_len": 64, "stop_strings": {"count": 4, "chars": 32}, "few_shot_pairs": 3, "few_shot_chars_each": 400, "system_prefix_chars": 400, "template_field_chars": 64, "diagnostic_top_k": 10, "diagnostic_steps": 16, "lookup_top_k": 5, "max_quoted_passages": 5, "calculator_decimal_precision": 50, "decimal_places": 30, "work_tokens_per_run": 320, "queue_max": 8, "active_max": 1, "per_ip_active": 1, "per_ip_queued": 1, "per_ip_runs_per_10min": 20, "per_ip_open_streams": 2, "queue_wait_max_s": 120, "sse_disconnect_grace_s": 20, "result_retention_after_terminal_s": 120, "event_ring_max": 5000},
+  "hardware_id": "oracle-a1-2ocpu-12gb",
+  "release": {"public_launch_approved": false, "registry_version": "1.0.0", "data_version": null},
+  "disclaimer_version": 1,
+  "server_time": "2026-12-16T12:00:00Z"
+}

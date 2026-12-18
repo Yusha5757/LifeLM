@@ -1,0 +1,10 @@
+{
+  "_fixture": "synthetic",
+  "contract_version": "1.0.0",
+  "client_request_id": "8e3f7b2f-1d2c-5d64-0e2b-3f5f3b0f3c21",
+  "mode": "compare",
+  "panes": [
+    {"pane_id": "a", "model_id": "final", "preset": "default_optimized", "config": {}, "input": "What is a gradient?", "history": []},
+    {"pane_id": "b", "model_id": "base", "preset": "default_optimized", "config": {"temperature": 0.7, "top_p": 0.9, "seed": 7}, "input": "What is a gradient?", "history": []}
+  ]
+}

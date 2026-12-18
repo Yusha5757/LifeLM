@@ -1,0 +1,8 @@
+{
+  "_fixture": "synthetic",
+  "run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A",
+  "state": "completed",
+  "created_ms_ago": 2160,
+  "panes": {"a": {"state": "completed", "final_text": "A gradient is a vector...", "stop_reason": "eos", "counts": {"prompt_tokens": 14, "generated_tokens": 23, "context_used": 37, "context_limit": 2048}, "metrics": {"queue_ms": 0, "load_ms": null, "prefill_ms": 100, "decode_ms": 2000, "total_ms": 2150, "prefill_tokens_per_s": 140.0, "decode_tokens_per_s": 11.5}}},
+  "last_seq": 9
+}

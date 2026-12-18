@@ -1,0 +1,1 @@
+{"external_lm_eval_run": false, "independent_logp_within_0_02": 48, "independent_raw_argmax_agrees": 48, "independent_sequence_oracle_cases": 48, "new_rank_decisions_agree": 738324, "new_rank_decisions_checked": 738324, "old_rank_decisions_agree": 7658, "old_rank_decisions_checked": 7658}

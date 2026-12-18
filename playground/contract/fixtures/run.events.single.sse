@@ -1,0 +1,35 @@
+id: 1
+event: run.accepted
+data: {"_fixture": "synthetic", "run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 1, "t_ms": 3, "contract_version": "1.0.0", "mode": "single", "execution": "sequential", "effective": {"a": {"model_id": "final", "config": {"temperature": 0.0}, "changed_from_default": []}}, "queue_position": 0, "synthetic": false}
+
+id: 2
+event: run.started
+data: {"run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 2, "t_ms": 9, "queue_ms": 6}
+
+id: 3
+event: pane.started
+data: {"run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 3, "t_ms": 10, "pane_id": "a", "model_id": "final"}
+
+id: 4
+event: pane.phase
+data: {"run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 4, "t_ms": 11, "pane_id": "a", "phase": "prefill"}
+
+id: 5
+event: pane.prompt
+data: {"run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 5, "t_ms": 14, "pane_id": "a", "prompt_tokens": 14, "effective_context": 2048, "output_reservation": 96, "history_tokens_used": 0, "history_turns_dropped": 0, "truncated": false}
+
+id: 6
+event: pane.route
+data: {"run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 6, "t_ms": 14, "pane_id": "a", "route": "native", "reason": "default", "provenance": "native"}
+
+id: 7
+event: pane.delta
+data: {"run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 7, "t_ms": 120, "pane_id": "a", "delta_index": 0, "text": " A", "text_offset": 0, "token_count": 1, "provenance": "native"}
+
+id: 8
+event: pane.completed
+data: {"run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 8, "t_ms": 2160, "pane_id": "a", "model_id": "final", "provenance": "native", "final_text": "A gradient is a vector...", "segments": [{"text": "A gradient is a vector...", "provenance": "native"}], "stop_reason": "eos", "partial": false, "counts": {"prompt_tokens": 14, "generated_tokens": 23, "context_used": 37, "context_limit": 2048}, "metrics": {"queue_ms": 0, "load_ms": null, "prefill_ms": 100, "decode_ms": 2000, "total_ms": 2150, "prefill_tokens_per_s": 140.0, "decode_tokens_per_s": 11.5}, "repetition": {"repeated_4gram_fraction": 0.0, "guard_triggered": false}, "seed_used": 42, "effective_config_hash": "sha256:abc123", "model": {"model_id": "final", "artifact_sha256": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890", "registry_version": "1.0.0"}, "routing": {"route": "native", "reason": "default"}, "replay": {"contract_version": "1.0.0", "model_id": "final", "preset": null, "config": {"temperature": 0.0}, "history": [], "input": "What is a gradient?"}}
+
+id: 9
+event: run.completed
+data: {"run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A", "seq": 9, "t_ms": 2160, "pane_outcomes": {"a": "completed"}, "total_ms": 2160}

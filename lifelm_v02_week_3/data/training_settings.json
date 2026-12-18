@@ -1,0 +1,13 @@
+{
+  "vocab_size_target": 16384,
+  "sample_every": 1,
+  "special_tokens": [
+    "<|endoftext|>"
+  ],
+  "training_categories": [
+    "math",
+    "ml",
+    "english"
+  ],
+  "training_split_only": true
+}

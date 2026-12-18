@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "Run Accepted Response",
+  "type": "object",
+  "required": ["run_id", "run_secret", "state", "queue_position", "events_url", "snapshot_url", "execution", "result_retention_after_terminal_s", "effective", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {"type": "string", "pattern": "^run_[A-Za-z0-9_-]{22}$"},
+    "run_secret": {"type": "string", "pattern": "^rs_[A-Za-z0-9_-]{32}$"},
+    "state": {"type": "string", "enum": ["queued"]},
+    "queue_position": {"type": "integer", "minimum": 0},
+    "events_url": {"type": "string", "format": "uri-reference"},
+    "snapshot_url": {"type": "string", "format": "uri-reference"},
+    "execution": {"type": "string", "enum": ["sequential"]},
+    "result_retention_after_terminal_s": {"type": "integer"},
+    "effective": {
+      "type": "object",
+      "required": ["a"],
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "type": "object",
+          "required": ["model_id", "config", "changed_from_default"],
+          "properties": {
+            "model_id": {"type": "string"},
+            "config": {"type": "object"},
+            "changed_from_default": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "b": {
+          "type": ["object", "null"],
+          "required": ["model_id", "config", "changed_from_default"],
+          "properties": {
+            "model_id": {"type": "string"},
+            "config": {"type": "object"},
+            "changed_from_default": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "object"}}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "_fixture": "synthetic",
+  "run_id": "run_Qk3ZL8n0u2p9XeYbT1mC7A",
+  "run_secret": "rs_0f9uS4b2LhC7yP3dQmXz8WJv1Ea6TnKo",
+  "state": "queued",
+  "queue_position": 0,
+  "events_url": "/v1/runs/run_Qk3ZL8n0u2p9XeYbT1mC7A/events",
+  "snapshot_url": "/v1/runs/run_Qk3ZL8n0u2p9XeYbT1mC7A",
+  "execution": "sequential",
+  "result_retention_after_terminal_s": 120,
+  "effective": {"a": {"model_id": "final", "config": {"temperature": 0.0}, "changed_from_default": []}},
+  "warnings": []
+}

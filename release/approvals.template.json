@@ -1,0 +1,10 @@
+{
+  "format": "lifelm-release-approval-draft/1",
+  "public_launch": {"approved": false},
+  "browser_runtime": {"approved": false, "evidence_sha256": null},
+  "models": [],
+  "research": [],
+  "copy_blocks": [],
+  "knowledge": [],
+  "reviewed_build_files": []
+}

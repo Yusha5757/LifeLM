@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "LifeLM Model Registry",
+  "type": "object",
+  "required": ["registry_version", "tokenizers", "models"],
+  "properties": {
+    "registry_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "tokenizers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["tokenizer_id", "filename", "sha256", "vocab_size", "eos_id"],
+        "properties": {
+          "tokenizer_id": {"type": "string"},
+          "filename": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "vocab_size": {"type": "integer", "minimum": 1},
+          "eos_id": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "model_id", "runtime_alias", "eval_id", "display_name", "family", "stage",
+          "description", "architecture", "parameter_count", "arch_config", "tokenizer_id",
+          "context_ceiling", "precision", "artifact", "status", "status_reason",
+          "capabilities", "disabled_fields", "research", "approved_for_public"
+        ],
+        "properties": {
+          "model_id": {"type": "string", "pattern": "^[a-z0-9_]{1,40}$"},
+          "runtime_alias": {"type": "string"},
+          "eval_id": {"type": "string"},
+          "display_name": {"type": "string"},
+          "family": {"type": "string"},
+          "stage": {"type": "string"},
+          "description": {"type": "string"},
+          "architecture": {"type": "string"},
+          "parameter_count": {"type": "integer"},
+          "arch_config": {
+            "type": "object",
+            "required": ["n_layer", "n_head", "d_model", "vocab_size", "context", "position", "norm", "ffn"],
+            "properties": {
+              "n_layer": {"type": "integer"},
+              "n_head": {"type": "integer"},
+              "d_model": {"type": "integer"},
+              "vocab_size": {"type": "integer"},
+              "context": {"type": "integer"},
+              "position": {"type": "string"},
+              "norm": {"type": "string"},
+              "ffn": {"type": "string"}
+            },
+            "additionalProperties": false
+          },
+          "tokenizer_id": {"type": "string"},
+          "context_ceiling": {"type": "integer"},
+          "precision": {"type": "string", "enum": ["fp32", "int8"]},
+          "artifact": {
+            "type": "object",
+            "required": ["format", "filename", "size_bytes", "sha256", "source_sha256", "hf_repo", "hf_revision"],
+            "properties": {
+              "format": {"type": "string", "enum": ["safetensors"]},
+              "filename": {"type": "string"},
+              "size_bytes": {"type": ["integer", "null"]},
+              "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+              "source_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+              "hf_repo": {"type": ["string", "null"]},
+              "hf_revision": {"type": ["string", "null"]}
+            },
+            "additionalProperties": false
+          },
+          "status": {"type": "string", "enum": [
+            "available", "unavailable_not_provisioned", "unavailable_not_approved",
+            "unavailable_not_recovered", "unavailable_incompatible", "unavailable_unsafe_format",
+            "unavailable_verification_failed", "unavailable_operator_disabled", "catalog_only", "unverified"
+          ]},
+          "status_reason": {"type": ["string", "null"]},
+          "capabilities": {
+            "type": "object",
+            "required": ["generation", "kv_cache", "optimized_inference", "tools", "lookup", "logit_controls",
+                         "diagnostics", "candidates", "int8", "max_context"],
+            "properties": {
+              "generation": {"type": "boolean"},
+              "kv_cache": {"type": "boolean"},
+              "optimized_inference": {"type": "boolean"},
+              "tools": {"type": "boolean"},
+              "lookup": {"type": "boolean"},
+              "logit_controls": {"type": "boolean"},
+              "diagnostics": {"type": "boolean"},
+              "candidates": {"type": "boolean"},
+              "int8": {"type": "boolean"},
+              "max_context": {"type": "integer"}
+            },
+            "additionalProperties": false
+          },
+          "disabled_fields": {
+            "type": "object",
+            "additionalProperties": {"type": "string"}
+          },
+          "research": {
+            "type": "object",
+            "required": ["benchmarks", "head_ablation", "components", "context", "tools",
+                         "representation", "drift_spectra", "numerical"],
+            "properties": {
+              "benchmarks": {"type": "boolean"},
+              "head_ablation": {"type": "boolean"},
+              "components": {"type": "boolean"},
+              "context": {"type": "boolean"},
+              "tools": {"type": "boolean"},
+              "representation": {"type": "boolean"},
+              "drift_spectra": {"type": "boolean"},
+              "numerical": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          },
+          "approved_for_public": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,1 @@
+{"name":"lifelm-private-browser-lab","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1 --port 5174 --strictPort"},"dependencies":{"onnxruntime-web":"1.22.0","vite":"5.4.11"}}

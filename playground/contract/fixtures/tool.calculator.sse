@@ -1,0 +1,35 @@
+id: 1
+event: run.accepted
+data: {"_fixture": "synthetic", "run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 1, "t_ms": 3, "contract_version": "1.0.0", "mode": "single", "execution": "sequential", "effective": {"a": {"model_id": "final", "config": {"temperature": 0.0}, "changed_from_default": []}}, "queue_position": 0, "synthetic": false}
+
+id: 2
+event: run.started
+data: {"run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 2, "t_ms": 9, "queue_ms": 6}
+
+id: 3
+event: pane.started
+data: {"run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 3, "t_ms": 10, "pane_id": "a", "model_id": "final"}
+
+id: 4
+event: pane.phase
+data: {"run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 4, "t_ms": 11, "pane_id": "a", "phase": "prefill"}
+
+id: 5
+event: pane.prompt
+data: {"run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 5, "t_ms": 14, "pane_id": "a", "prompt_tokens": 8, "effective_context": 2048, "output_reservation": 96, "history_tokens_used": 0, "history_turns_dropped": 0, "truncated": false}
+
+id: 6
+event: pane.route
+data: {"run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 6, "t_ms": 14, "pane_id": "a", "route": "calculator", "reason": "Explicit /calc command", "provenance": "calculator"}
+
+id: 7
+event: pane.tool_result
+data: {"run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 7, "t_ms": 15, "pane_id": "a", "provenance": "calculator", "text": "14", "structured": {"exact": 14, "approximate": null, "parsed": "2+3*4"}}
+
+id: 8
+event: pane.completed
+data: {"run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 8, "t_ms": 16, "pane_id": "a", "model_id": "final", "provenance": "calculator", "final_text": "14", "segments": [{"text": "14", "provenance": "calculator"}], "stop_reason": "tool_route", "partial": false, "counts": {"prompt_tokens": 8, "generated_tokens": 0, "context_used": 8, "context_limit": 2048}, "metrics": {"queue_ms": 0, "load_ms": null, "prefill_ms": 1, "decode_ms": 0, "total_ms": 7, "prefill_tokens_per_s": 8000.0, "decode_tokens_per_s": null}, "repetition": {"repeated_4gram_fraction": null, "guard_triggered": false}, "seed_used": null, "effective_config_hash": "sha256:ghi789", "model": {"model_id": "final", "artifact_sha256": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890", "registry_version": "1.0.0"}, "routing": {"route": "calculator", "reason": "Explicit /calc command"}, "replay": {"contract_version": "1.0.0", "model_id": "final", "preset": null, "config": {"temperature": 0.0}, "history": [], "input": "/calc 2+3*4"}}
+
+id: 9
+event: run.completed
+data: {"run_id": "run_Tk5AN0p2w4r1ZgAdV3oE9C", "seq": 9, "t_ms": 16, "pane_outcomes": {"a": "completed"}, "total_ms": 16}

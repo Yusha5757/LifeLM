@@ -1,0 +1,193 @@
+{
+  "approved": false,
+  "copy_blocks": [
+    {
+      "approved": false,
+      "id": "how_to_read",
+      "text": "All metrics are reported with denominators and units. Accuracy is exact-match fraction 0-1. BPB is bits per byte (lower is better). NLL is nats per token (lower is better). Confidence intervals are 95% bootstrap unless noted."
+    },
+    {
+      "approved": false,
+      "id": "campaign_separation",
+      "text": "Original campaign (FCL-01 through FCL-04 on T4 GPU) and supplementary campaign (final evaluation on Arm CPU) are reported separately. Do not mix metrics across campaigns."
+    },
+    {
+      "approved": false,
+      "id": "unavailable_benchmarks",
+      "text": "HellaSwag, ARC-Challenge, ARC-Easy, and several benchmarks are unavailable in the original campaign due to publisher redistribution restrictions. Reported as status: 'unavailable'."
+    },
+    {
+      "approved": false,
+      "id": "failed_jobs",
+      "text": "Failed and unfinished jobs are documented in experimental_coverage with status 'failed' or 'deferred'. They are not omitted."
+    },
+    {
+      "approved": false,
+      "id": "no_preset_promotion",
+      "text": "No inference preset is promoted as optimal. The 'locked default' is a reproducibility anchor, not a recommendation."
+    },
+    {
+      "approved": false,
+      "id": "tools_not_model",
+      "text": "Calculator and lookup tools are deterministic application logic, not model capabilities. Their effects are reported separately from native generation."
+    }
+  ],
+  "data_version": "2026-12-17.01",
+  "datasets": [
+    {
+      "approved": false,
+      "bytes": 8755,
+      "file": "benchmarks.json",
+      "name": "benchmarks",
+      "records": 31,
+      "schema": "lifelm.research.benchmark_matrix/1",
+      "sha256": "b7cfa00c08042cb382c4021389cd9ad2d2ba88e5997ff2002190408d3c565559"
+    },
+    {
+      "approved": false,
+      "bytes": 2211,
+      "file": "historical_evolution.json",
+      "name": "historical_evolution",
+      "records": 1,
+      "schema": "lifelm.research.historical_evolution/1",
+      "sha256": "b0af64b7e8b1781f54b8ee1a97b1867b44d1026e84e59c01d281304255f0e315"
+    },
+    {
+      "approved": false,
+      "bytes": 96863,
+      "file": "configuration_coverage.json",
+      "name": "configuration_coverage",
+      "records": 3,
+      "schema": "lifelm.research.configuration_coverage/1",
+      "sha256": "11d86e4b2fcf4308aebe68e73df31094d064c8f1675a8177e03b914368e189aa"
+    },
+    {
+      "approved": false,
+      "bytes": 1122,
+      "file": "head_ablation.json",
+      "name": "head_ablation",
+      "records": 0,
+      "schema": "lifelm.research.head_ablation/1",
+      "sha256": "3f6fced5f689c466eedcf2072e364addb397c35a66c12177b50d95dc0d4982d8"
+    },
+    {
+      "approved": false,
+      "bytes": 848,
+      "file": "component_ablation.json",
+      "name": "component_ablation",
+      "records": 0,
+      "schema": "lifelm.research.component_ablation/1",
+      "sha256": "d48ba436df11bb655e0f563681e8f8b5fc4683a9a9bed7b64bf04441e68b563f"
+    },
+    {
+      "approved": false,
+      "bytes": 981,
+      "file": "head_pair_interactions.json",
+      "name": "head_pair_interactions",
+      "records": 0,
+      "schema": "lifelm.research.head_pair_interactions/1",
+      "sha256": "34755ff9ac9d5074d17f82ccf5bc3469113ecb66d8941c8113903608309b3651"
+    },
+    {
+      "approved": false,
+      "bytes": 845,
+      "file": "activation_patching.json",
+      "name": "activation_patching",
+      "records": 0,
+      "schema": "lifelm.research.activation_patching/1",
+      "sha256": "655027274e1a3617d31473962ed5700f018659162fdc32edffcb9a00a5f2338d"
+    },
+    {
+      "approved": false,
+      "bytes": 965,
+      "file": "induction_attention.json",
+      "name": "induction_attention",
+      "records": 0,
+      "schema": "lifelm.research.induction_attention/1",
+      "sha256": "2c799a8e65ecc6d3c72ddb3db4b1317c60022650e4dc8dddd3a45e8e2562fc0b"
+    },
+    {
+      "approved": false,
+      "bytes": 926,
+      "file": "long_context.json",
+      "name": "long_context",
+      "records": 0,
+      "schema": "lifelm.research.long_context/1",
+      "sha256": "8ed69a24856ce77c5b79ac1492e8642237e52163faa1b2c6ca53281e2450725c"
+    },
+    {
+      "approved": false,
+      "bytes": 2417016,
+      "file": "inference_optimization.json",
+      "name": "inference_optimization",
+      "records": 1,
+      "schema": "lifelm.research.inference_optimization/1",
+      "sha256": "8021cb22fe0d4dc87a7ad43f5749ea2bebde622f6f9c5aa8517ea2fa2b03d652"
+    },
+    {
+      "approved": false,
+      "bytes": 928,
+      "file": "native_vs_assisted.json",
+      "name": "native_vs_assisted",
+      "records": 0,
+      "schema": "lifelm.research.native_vs_assisted/1",
+      "sha256": "6eb21bf77f1c01b1e6e8cc640915896708a4f1dec7d65dd682bae47d2686fc3f"
+    },
+    {
+      "approved": false,
+      "bytes": 829,
+      "file": "cka.json",
+      "name": "cka",
+      "records": 0,
+      "schema": "lifelm.research.cka/1",
+      "sha256": "a54b5434a2039c120c583f5b6c410a930977b795bb0f335e37420c79c6ca6a98"
+    },
+    {
+      "approved": false,
+      "bytes": 965,
+      "file": "drift_spectra.json",
+      "name": "drift_spectra",
+      "records": 0,
+      "schema": "lifelm.research.drift_spectra/1",
+      "sha256": "75a6f2f0c8e11aa8fcf2bcca8b56b6b8c1a7aa4f6592a74f1ce2c03166c72566"
+    },
+    {
+      "approved": false,
+      "bytes": 1029,
+      "file": "numerical_correctness.json",
+      "name": "numerical_correctness",
+      "records": 0,
+      "schema": "lifelm.research.numerical_correctness/1",
+      "sha256": "2eea44061f21b0219e0c014c153d0312abd3b51027129e7924fd5f59f00b7b12"
+    },
+    {
+      "approved": false,
+      "bytes": 10363,
+      "file": "computational_efficiency.json",
+      "name": "computational_efficiency",
+      "records": 1,
+      "schema": "lifelm.research.computational_efficiency/1",
+      "sha256": "f6ae7c82f5ea59c46f35128cd979257ef82508caa4773357627c5eb17e8d4f05"
+    },
+    {
+      "approved": false,
+      "bytes": 1685423,
+      "file": "experimental_coverage.json",
+      "name": "experimental_coverage",
+      "records": 3,
+      "schema": "lifelm.research.experimental_coverage/1",
+      "sha256": "302aede5abba37f0822fe5b8b47c29082b0231f0ad97eaa9e67e4118df6ccaed"
+    },
+    {
+      "approved": false,
+      "bytes": 1269,
+      "file": "methodology_limitations.json",
+      "name": "methodology_limitations",
+      "records": 0,
+      "schema": "lifelm.research.methodology_limitations/1",
+      "sha256": "7adee96055050aaed796e417d9d147cb1d7db42313f6f764e846bc626e4769d7"
+    }
+  ],
+  "inputs_lock_sha256": "placeholder",
+  "manifest_schema": "lifelm.research.manifest/1"
+}

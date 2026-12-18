@@ -1,0 +1,46 @@
+{
+  "_fixture": "synthetic",
+  "registry_version": "1.0.0",
+  "models": [
+    {
+      "model_id": "final",
+      "display_name": "FCL-03 Final (default)",
+      "family": "lifelm-v02-transformer",
+      "stage": "post_training",
+      "description": "Selected default checkpoint.",
+      "parameter_count": 99631744,
+      "tokenizer_id": "bpe16k_fcl05",
+      "context_ceiling": 2048,
+      "precision": "fp32",
+      "artifact_sha256": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+      "registry_version": "1.0.0",
+      "status": "available",
+      "status_reason": null,
+      "runtime_state": "cold",
+      "is_default": true,
+      "capabilities": {"generation": true, "kv_cache": true, "optimized_inference": true, "tools": true, "lookup": true, "logit_controls": true, "diagnostics": true, "candidates": true, "int8": false, "max_context": 2048},
+      "disabled_fields": {},
+      "research": {"benchmarks": true, "head_ablation": true, "components": true, "context": true, "tools": true, "representation": true, "drift_spectra": true, "numerical": true}
+    },
+    {
+      "model_id": "base",
+      "display_name": "Base Pretrained",
+      "family": "lifelm-v02-transformer",
+      "stage": "pretraining",
+      "description": "Selected pretrained Base checkpoint.",
+      "parameter_count": 99631744,
+      "tokenizer_id": "bpe16k_fcl05",
+      "context_ceiling": 2048,
+      "precision": "fp32",
+      "artifact_sha256": "1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+      "registry_version": "1.0.0",
+      "status": "available",
+      "status_reason": null,
+      "runtime_state": "cold",
+      "is_default": false,
+      "capabilities": {"generation": true, "kv_cache": true, "optimized_inference": true, "tools": true, "lookup": true, "logit_controls": true, "diagnostics": true, "candidates": true, "int8": false, "max_context": 2048},
+      "disabled_fields": {},
+      "research": {"benchmarks": true, "head_ablation": true, "components": true, "context": true, "tools": true, "representation": true, "drift_spectra": true, "numerical": true}
+    }
+  ]
+}

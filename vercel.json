@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "python3 tools/public_release_guard.py",
+  "outputDirectory": "release/public-dist"
+}

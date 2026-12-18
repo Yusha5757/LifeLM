@@ -1,0 +1,15 @@
+# Defense in depth only. This private source tree is NOT an upload target.
+**/*.safetensors
+**/*.onnx*
+**/*.pt
+**/*.pth
+**/*.bin
+**/.env*
+**/node_modules/**
+**/knowledge/**
+**/data/**
+**/evidence/**
+**/progress/**
+**/plan/**
+**/tests/**
+playground/browser_lab/**

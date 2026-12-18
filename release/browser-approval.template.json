@@ -1,0 +1,14 @@
+{
+  "format": "lifelm-browser-release/1",
+  "approved": false,
+  "approve_public_model_weights": false,
+  "approve_public_research_aggregates": false,
+  "acknowledge_reduced_research_evidence": false,
+  "visual_accessibility_security_review": false,
+  "all_requirements_reviewed": false,
+  "public_build_flags": {"VITE_BROWSER_APP": "true", "VITE_PRIVATE_BROWSER": "false"},
+  "catalog_sha256": null,
+  "research_sha256": null,
+  "model_evidence": {},
+  "reviewed_dist_files": {}
+}

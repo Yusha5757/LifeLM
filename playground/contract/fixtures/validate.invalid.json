@@ -1,0 +1,6 @@
+{
+  "_fixture": "synthetic",
+  "model_id": "final",
+  "config": {"temperature": 3.5, "top_p": 1.5},
+  "mode": "single"
+}

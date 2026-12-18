@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "Preset",
+  "type": "object",
+  "required": ["preset_id", "label", "description", "overrides", "resolved", "differs_from_default", "guard_enabled"],
+  "additionalProperties": false,
+  "properties": {
+    "preset_id": {"type": "string"},
+    "label": {"type": "string"},
+    "description": {"type": "string"},
+    "overrides": {"type": "object"},
+    "resolved": {"type": "object"},
+    "differs_from_default": {"type": "array", "items": {"type": "string"}},
+    "guard_enabled": {"type": "boolean"}
+  }
+}

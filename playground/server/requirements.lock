@@ -1,0 +1,19 @@
+# Runtime dependencies (P1 owns this section)
+# Pinned versions for reproducible builds
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+tokenizers==0.23.3
+safetensors==0.5.3
+numpy==1.26.4
+psutil==6.1.1
+huggingface_hub==0.26.2
+pytest==8.3.4
+
+# --- api (P2) ---
+fastapi==0.115.4
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+pydantic-settings==2.6.1
+httpx==0.28.1
+pytest-asyncio==0.23.8
+jsonschema==4.23.0

@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft/2020-12/schema#",
+  "title": "Validate Response",
+  "type": "object",
+  "required": ["valid", "effective_config", "changed_from_default", "errors", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "valid": {"type": "boolean"},
+    "effective_config": {"type": "object"},
+    "changed_from_default": {"type": "array", "items": {"type": "string"}},
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "code", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {"type": "string"},
+          "code": {"type": "string"},
+          "message": {"type": "string"},
+          "limit": {"type": ["number", "null"]},
+          "value": {"type": ["string", "number", "null"]}
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {"type": "string"},
+          "message": {"type": "string"}
+        }
+      }
+    }
+  }
+}

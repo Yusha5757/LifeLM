@@ -1,0 +1,8 @@
+{
+  "_fixture": "synthetic",
+  "queued": 0,
+  "active": 0,
+  "queue_max": 8,
+  "active_max": 1,
+  "maintenance": false
+}

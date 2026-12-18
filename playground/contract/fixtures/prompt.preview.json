@@ -1,0 +1,7 @@
+{
+  "_fixture": "synthetic",
+  "model_id": "final",
+  "config": {"temperature": 0.0, "max_new_tokens": 96, "prompt_mode": "chat"},
+  "history": [],
+  "user_input": "What is a gradient?"
+}

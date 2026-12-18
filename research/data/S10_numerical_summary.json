@@ -1,0 +1,1 @@
+{"cached": {"finite": 48, "max_abs_logit_error": 5.7220458984375e-06, "mean_top_token_agreement": 1.0, "n": 48}, "explicit_rope": {"finite": 48, "max_abs_logit_error": 8.58306884765625e-06, "mean_top_token_agreement": 1.0, "n": 48}, "fp16_autocast": {"finite": 48, "max_abs_logit_error": 0.01172494888305664, "mean_top_token_agreement": 1.0, "n": 48}}

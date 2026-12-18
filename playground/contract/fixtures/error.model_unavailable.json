@@ -1,0 +1,4 @@
+{
+  "_fixture": "synthetic",
+  "error": {"code": "model_unavailable", "message": "Model not available", "details": [{"path": "model_id", "code": "model_unavailable", "message": "Model not available: unavailable_not_provisioned", "limit": null, "value": "fcl01_arm_a"}], "request_id": "req_def456", "retry_after_s": null}
+}

@@ -1,0 +1,24 @@
+"""Actual Chromium worker protocol test with a SYNTHETIC ORT adapter, not model inference.
+Uses the archived tokenizer and exact hash checks, exercises worker load, tokenization,
+streaming, EOS, KV/no-KV and tampered artifact rejection. Does not test Vite bundling.
+Requires Python Playwright and a local Chromium executable.
+"""
+import hashlib,json,shutil,tempfile,threading,os
+from pathlib import Path
+from http.server import ThreadingHTTPServer
+from playwright.sync_api import sync_playwright
+from tools.serve_private_preview import make_handler
+
+def sha(b):return hashlib.sha256(b).hexdigest()
+def main():
+ with tempfile.TemporaryDirectory() as d:
+  root=Path(d);(root/'index.html').write_text('<!doctype html><title>Worker fixture only</title>');shutil.copytree('playground/web/src/browser',root/'browser');shutil.copytree('playground/web/src/runtime',root/'runtime');(root/'ort').mkdir()
+  (root/'ort'/'ort.wasm.min.mjs').write_text('''export const env={wasm:{}};export class Tensor{constructor(type,data,dims){this.type=type;this.data=data;this.dims=dims;}dispose(){}};export class InferenceSession{static async create(graph,options){if(graph.length!==3||options.externalData[0].data.length!==4)throw Error('Fixture input mismatch');return new InferenceSession()}async run(feeds){const logits=new Float32Array(16384);logits.fill(-20);const last=Number(feeds.input_ids.data.at(-1));logits[last===65?0:65]=10;const n=feeds.past_keys.dims[3]+feeds.input_ids.dims[1];return {logits:new Tensor('float32',logits,[1,16384]),present_keys:new Tensor('float32',new Float32Array(0),[16,1,10,n,64]),present_values:new Tensor('float32',new Float32Array(0),[16,1,10,n,64])}}}''')
+  tokenizer=Path('lifelm_v02_week_3/data/tokenizer.json').read_bytes();(root/'tokenizer.json').write_bytes(tokenizer);g=b'abc';w=b'abcd';manifest={'format':'lifelm-browser-candidate/1','model_id':'final','checkpoint_sha256':'a'*64,'tokenizer_sha256':sha(tokenizer),'architecture':{'vocab_size':16384,'d_model':640,'num_heads':10,'transformer_blocks':16,'context_length':2048},'files':[{'file':'model.onnx','bytes':len(g),'sha256':sha(g)},{'file':'model.onnx.data','bytes':len(w),'sha256':sha(w)}]};(root/'fixture.json').write_text(json.dumps(manifest))
+  server=ThreadingHTTPServer(('127.0.0.1',0),make_handler(root,{},[],None,0));port=server.server_port;server.RequestHandlerClass=make_handler(root,{},[],None,port);t=threading.Thread(target=server.serve_forever,daemon=True);t.start()
+  try:
+   with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox']);page=b.new_page();page.goto(f'http://127.0.0.1:{port}/');out=page.evaluate('''async()=>{const m=await(await fetch('/fixture.json')).json(),tok=await(await fetch('/tokenizer.json')).blob();const worker=new Worker('/browser/worker.mjs',{type:'module'});let id=0;const rpc=(action,data)=>new Promise((resolve,reject)=>{const n=++id,events=[];const timer=setTimeout(()=>reject(Error('timeout')),20000);worker.onmessage=({data:m})=>{if(m.id!==n)return;if(m.type==='done'||m.type==='error'){clearTimeout(timer);resolve({m,events})}else events.push(m)};worker.onerror=e=>{clearTimeout(timer);reject(Error(e.message||'worker error'))};worker.postMessage({id:n,action,...data})});const load={manifest:m,files:{graph:new Blob(['abc']),weights:new Blob(['abcd']),tokenizer:tok},expected:{model_id:m.model_id,checkpoint_sha256:m.checkpoint_sha256,tokenizer_sha256:m.tokenizer_sha256}};const a=await rpc('load',load);const x=await rpc('generate',{modelId:'final',prompt:'The capital of France is',patch:{max_new_tokens:16},history:[]});const y=await rpc('generate',{modelId:'final',prompt:'The capital of France is',patch:{max_new_tokens:16,kv_cache_enabled:false},history:[]});const inspect=await rpc('inspect',{prompt:'a',patch:{prompt_mode:'raw'},history:[]});const bad=await rpc('load',{...load,files:{...load.files,graph:new Blob(['xyz'])}});worker.terminate();return {load:a,cache:x,noCache:y,inspect,bad}}''');b.close()
+   assert out['load']['m']['type']=='done',out['load'];x=out['cache']['m']['result'];y=out['noCache']['m']['result'];assert x['generatedIds']==y['generatedIds']==[65] and x['reason']==y['reason']=='eos' and x['text']==y['text']=='a';assert x['promptIds']==[53,867,26,358,6813,279,9620,301,199,5293,11302,26];assert len([e for e in out['cache']['events'] if e['type']=='token'])==1;assert out['inspect']['m']['result']['ids']==[65];assert out['bad']['m']['type']=='error' and 'SHA-256'in out['bad']['m']['message'];print(json.dumps({'status':'passed','scope':'Chromium worker protocol with synthetic ORT adapter; not trained-model or real WASM verification','prompt_ids':x['promptIds'],'generated_ids':x['generatedIds'],'cache_parity':True,'streaming':True,'hash_rejection':True,'token_inspection':True},indent=2))
+  finally:server.shutdown();server.server_close();t.join()
+if __name__=='__main__':main()

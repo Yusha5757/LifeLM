@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Cite the independent technical report when using the scientific findings."
+title: LifeLM
+type: software
+authors:
+  - family-names: Ali
+    given-names: Yusha
+repository-code: https://github.com/Yusha5757/LifeLM
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "Causal Interventions and Behavior in LifeLM, a 99.6 Million Parameter Language Model"
+  authors:
+    - family-names: Ali
+      given-names: Yusha
+  doi: 10.5281/zenodo.25364437
+  year: 2026

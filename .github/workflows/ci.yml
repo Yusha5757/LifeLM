@@ -1,0 +1,35 @@
+name: LifeLM checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: .:playground/server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r playground/server/requirements.lock
+      - run: pip install -r research/requirements.txt onnx==1.23.2 onnxruntime==1.32.0
+      - run: python -m tools.train_synthetic
+      - run: python -m pytest playground/contract/tests playground/server/tests -q
+      - run: python -m pytest lifelm_v02_week_3/inference/test_inference.py lifelm_v02_week_3/inference/test_codex_verification.py -q
+      - run: python research/scripts/check_aggregates.py
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: playground/web/package-lock.json
+      - run: npm ci --prefix playground/web
+      - run: npm --prefix playground/web test
+      - run: npm --prefix playground/web run build
+        env:
+          VITE_BROWSER_APP: 'true'
+          VITE_PRIVATE_BROWSER: 'false'

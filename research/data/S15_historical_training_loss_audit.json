@@ -1,0 +1,117 @@
+{
+  "scope": "Historical development aggregates, separate from frozen evaluation campaigns. Transcribed from saved records, not rerun.",
+  "sources": [
+    {
+      "document": "LIFELM_COMPLETE_TECHNICAL_EVIDENCE.md",
+      "date": "2026-12-10",
+      "locations": [
+        "Section 3: pretraining methodology",
+        "Exact distinctions between common objectives",
+        "Appendix A: common 48-row SFT teacher-forcing validation",
+        "Appendix E: Prompt framing, alignment and objective"
+      ],
+      "status": "Archived technical evidence, including implementation excerpt and recorded aggregates; underlying per-target records not available here."
+    },
+    {
+      "document": "LifeLM_Independent_Research_Report.md",
+      "date": "2026-12-10",
+      "locations": [
+        "Section 2: What the runs actually bought"
+      ],
+      "status": "Archived secondary interpretation of development results."
+    },
+    {
+      "document": "Author recollection, 2026-12-18",
+      "status": "Owner-reported DeepSeek-assisted investigation of FCL serialization and CE; original exchange and matched repair traces not recovered. Exact affected run and defect not established."
+    },
+    {
+      "document": "ACTUAL_LifeLM_Final_Evaluation_and_Storage_Handoff_2026-12-15.md",
+      "date": "2026-12-15",
+      "locations": [
+        "Section 4: Model selection and actual capability limitations"
+      ],
+      "status": "Archived model-selection summary; underlying weight tests not rerun."
+    }
+  ],
+  "teacher_forcing": {
+    "examples": 48,
+    "targets": 720,
+    "content_targets": 672,
+    "terminal_eos_targets": 48,
+    "units": "nats per target in the corresponding subset",
+    "rows": [
+      {
+        "checkpoint": "Base",
+        "updates": null,
+        "combined_ce": 4.2474138,
+        "content_ce": 3.6635605,
+        "terminal_eos_ce": 12.4213613
+      },
+      {
+        "checkpoint": "512 at 8",
+        "updates": 8,
+        "combined_ce": 3.402965,
+        "content_ce": 3.4251968,
+        "terminal_eos_ce": 3.0917173
+      },
+      {
+        "checkpoint": "512 at 16",
+        "updates": 16,
+        "combined_ce": 3.2227915,
+        "content_ce": 3.2585722,
+        "terminal_eos_ce": 2.7218619
+      },
+      {
+        "checkpoint": "512 at 32",
+        "updates": 32,
+        "combined_ce": 3.1707031,
+        "content_ce": 3.2429563,
+        "terminal_eos_ce": 2.1591606
+      },
+      {
+        "checkpoint": "4,000 at 125",
+        "updates": 125,
+        "combined_ce": 3.2062826,
+        "content_ce": 3.3492948,
+        "terminal_eos_ce": 1.2041076
+      },
+      {
+        "checkpoint": "4,000 at 250",
+        "updates": 250,
+        "combined_ce": 3.2959778,
+        "content_ce": 3.4411214,
+        "terminal_eos_ce": 1.263967
+      }
+    ],
+    "derived_base_to_512_at_8": {
+      "content_ce_reduction": 0.23836369999999985,
+      "eos_ce_reduction": 9.329643999999998,
+      "combined_ce_reduction": 0.8444488000000003,
+      "eos_fraction_of_combined_reduction": 0.7365470430731458
+    }
+  },
+  "separate_behaviour_panel": {
+    "n": 64,
+    "base_eos_stops": 5,
+    "s512_at_8_eos_stops": 61,
+    "base_usable": 1,
+    "s512_at_8_usable": 5,
+    "status": "Archived development panel, different from teacher-forcing panel."
+  },
+  "reported_final_train_ce_4000_at_250": 0.7597,
+  "limitations": [
+    "No matched causal before/after FCL repair result available.",
+    "The 48-row panel is not the frozen benchmark or retention panel.",
+    "No new experiment, no additional jobs or records added to the published campaigns.",
+    "No raw corpus or individual prompts supplied."
+  ],
+  "separate_fcl_model_selection_summary": {
+    "base_answer_ce": 2.909,
+    "final_answer_ce": 2.592,
+    "final_strategic_eos_stops": 31,
+    "strategic_suite_prompts": 32,
+    "ml_follow_on_prompts": 6,
+    "complete_explanations_any_candidate": 0,
+    "status": "Reported in saved handoff; not the same evaluation as early SFT decomposition, not a causal estimate of repair."
+  }
+}

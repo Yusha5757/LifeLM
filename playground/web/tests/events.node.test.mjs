@@ -1,0 +1,10 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import {replaceCodepoints,editableConfig,parseFrame,readEvents} from '../src/runtime/events.mjs';
+test('code point replacement preserves astral characters',()=>assert.equal(replaceCodepoints('a😀bc',2,'é'),'a😀é'));
+test('invalid offset rejected',()=>assert.throws(()=>replaceCodepoints('x',2,'a')));
+test('noneditable fields removed',()=>assert.deepEqual(editableConfig({a:0,b:2,c:3},{a:{class:'basic'},b:{class:'hidden_private'}}),{a:0}));
+test('named flat payload',()=>assert.deepEqual(parseFrame('id: 1\nevent: pane.delta\ndata: {"seq":1,"text":"😀"}'),{event:'pane.delta',data:{seq:1,text:'😀'}}));
+test('heartbeat ignored',()=>assert.equal(parseFrame(': heartbeat'),null));
+test('mismatched cursor rejected',()=>assert.throws(()=>parseFrame('id: 2\ndata: {"seq":1}')));
+test('chunked Unicode SSE',async()=>{const bytes=new TextEncoder().encode('id: 1\r\nevent: pane.delta\r\ndata: {"seq":1,"text":"😀"}\r\n\r\n');const stream=new ReadableStream({start(c){for(const b of bytes)c.enqueue(Uint8Array.of(b));c.close();}});const seen=[];await readEvents(new Response(stream,{headers:{'content-type':'text/event-stream'}}),e=>seen.push(e));assert.equal(seen[0].data.text,'😀');});
+test('truncated stream rejected',async()=>assert.rejects(readEvents(new Response('id: 1\ndata: {"seq":1}',{headers:{'content-type':'text/event-stream'}}),()=>{})));

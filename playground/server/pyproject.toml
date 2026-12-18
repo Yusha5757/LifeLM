@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lifelm-server"
+version = "0.2.0"
+description = "LifeLM Research Playground HTTP API and Runtime"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch==2.15.0+cpu",
+    "tokenizers==0.23.3",
+    "safetensors==0.5.3",
+    "numpy==1.26.4",
+    "psutil==6.1.1",
+    "huggingface_hub==0.26.2",
+    "fastapi==0.115.4",
+    "uvicorn[standard]==0.32.1",
+    "pydantic==2.10.4",
+    "pydantic-settings==2.6.1",
+    "httpx==0.28.1",
+    "pytest==8.3.4",
+    "pytest-asyncio==0.23.8",
+    "jsonschema==4.23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest-cov==5.0.0",
+    "ruff==0.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lifelm_server*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+markers = [
+    "real: marks tests requiring real model checkpoints",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+lint.select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "PTH", "T20"]
+lint.ignore = ["E501", "B008", "C408"]

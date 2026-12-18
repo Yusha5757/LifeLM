@@ -1,0 +1,32 @@
+{
+  "optimization.md": {
+    "id": "optimization",
+    "title": "Gradient descent and learning rate",
+    "topic": "ml",
+    "author": "LifeLM project campaign, original generated wording",
+    "permission": "Original text authored for this project; no external source license asserted",
+    "path": "optimization.md",
+    "version": "1",
+    "sha256": "4d9edbb5c0f7ef3635e7052b147e4f36ee522443aaaea559e7fc4b7767e01a24"
+  },
+  "evaluation.md": {
+    "id": "evaluation",
+    "title": "Evaluating classification and generalization",
+    "topic": "ml",
+    "author": "LifeLM project campaign, original generated wording",
+    "permission": "Original text authored for this project; no external source license asserted",
+    "path": "evaluation.md",
+    "version": "1",
+    "sha256": "d1449572251e40d36967119f14a27503035aa049941a445f22b972711c47c39a"
+  },
+  "arithmetic.md": {
+    "id": "arithmetic",
+    "title": "Rational numbers, percentages, and variance",
+    "topic": "mathematics",
+    "author": "LifeLM project campaign, original generated wording",
+    "permission": "Original text authored for this project; no external source license asserted",
+    "path": "arithmetic.md",
+    "version": "1",
+    "sha256": "b7caf65b503495d4cfbc0919a345b296db39790fee72d64057f74dff16d0217b"
+  }
+}

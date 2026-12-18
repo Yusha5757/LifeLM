@@ -1,0 +1,2 @@
+import {useMetaStore} from '../hooks/useMetaStore'
+export function Disclaimer(){const {meta}=useMetaStore();return <div className="disclaimer-banner" role="region" aria-label="Runtime status"><strong>Private development build.</strong> {meta?.synthetic?'Synthetic test runtime: outputs are not from trained weights.':meta?'Local reference runtime; outputs may be incorrect.':'Reference API disconnected; native generation unavailable.'} Public release and privacy checks remain pending.</div>}

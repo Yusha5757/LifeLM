@@ -1,0 +1,17 @@
+{
+  "_fixture": "synthetic",
+  "schema": "lifelm.research.benchmark_matrix/1",
+  "data_version": "2026-12-16.1",
+  "generated_at": "2026-12-16T00:00:00Z",
+  "generator": {"name": "lifelm-research-export", "version": "1.0.0", "git_sha": "abcdef123"},
+  "sources": [{"file": "MATCHED_BENCHMARKS.json", "campaign": "supplementary", "sha256": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890"}],
+  "units": {"accuracy": "fraction 0-1", "bpb": "bits per byte, lower is better", "nll": "nats per token"},
+  "denominators": {"accuracy": "items", "bpb": "bytes", "nll": "tokens"},
+  "missingness": {"accuracy": 0, "bpb": 0, "nll": 0},
+  "method": "plain text",
+  "metric_definitions": {"accuracy": "Exact match accuracy", "bpb": "Bits per byte", "nll": "Negative log likelihood"},
+  "limitations": ["Small model, not comparable to large LLMs", "HellaSwag unavailable in supplementary"],
+  "not_shown": ["Per-item scores", "Raw logits"],
+  "review": {"privacy_reviewed": false, "owner_approved": false},
+  "records": [{"model_id": "final", "campaign": "supplementary", "dataset": "arc_easy", "metric": "accuracy", "value": 0.42, "n": 2376, "ci": [0.40, 0.44]}, {"model_id": "final", "campaign": "supplementary", "dataset": "arc_easy", "metric": "bpb", "value": 1.23, "n": 2376, "ci": [1.21, 1.25]}]
+}

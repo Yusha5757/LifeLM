@@ -1,0 +1,4 @@
+{
+  "_fixture": "synthetic",
+  "error": {"code": "validation_failed", "message": "Validation failed", "details": [{"path": "panes[0].config.temperature", "code": "out_of_range", "message": "must be ≤ 2.0", "limit": 2.0, "value": 3.5}], "request_id": "req_abc123", "retry_after_s": null}
+}

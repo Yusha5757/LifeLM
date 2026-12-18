@@ -1,0 +1,1 @@
+export function csvCell(v){if(typeof v==='number'){if(!Number.isFinite(v))throw Error('Nonfinite CSV value');return String(v);}const s=String(v??'');return '"'+s.replace(/^(?:[\t\r\n]|\s*[=+@-])/,"'$&").replace(/"/g,'""')+'"';}

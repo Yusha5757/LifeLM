@@ -1,0 +1,10 @@
+{
+  "_fixture": "synthetic",
+  "prompt_text": "User: What is a gradient?\nAssistant:",
+  "prompt_tokens": 14,
+  "effective_context": 2048,
+  "output_reservation": 96,
+  "history_tokens_used": 0,
+  "history_turns_dropped": 0,
+  "truncated": false
+}

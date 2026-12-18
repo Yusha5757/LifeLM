@@ -1,0 +1,9 @@
+{
+  "_fixture": "synthetic",
+  "manifest_schema": "lifelm.research.manifest/1",
+  "data_version": "2026-12-16.1",
+  "approved": false,
+  "datasets": [{"name": "benchmarks", "file": "benchmarks.json", "schema": "lifelm.research.benchmark_matrix/1", "bytes": 12345, "sha256": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890", "records": 100, "approved": false}],
+  "copy_blocks": [{"id": "how_to_read", "approved": false}],
+  "inputs_lock_sha256": "1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef"
+}

@@ -1,0 +1,7 @@
+LifeLM
+Copyright 2026 Yusha Ali
+
+LifeLM source and original scientific scripts are released under Apache 2.0.
+The scientific aggregates and figures retain the CC BY 4.0 license in research/LICENSE.md.
+Hugging Face distributes the model artifacts under the terms in the model repository.
+Third-party dependencies, including ONNX Runtime Web, retain their own licenses.

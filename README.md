@@ -2,7 +2,7 @@
 
 **From character frequencies to a 99.6-million-parameter language model and a study of how it uses context.**
 
-I’m **Yusha Ali**. I built LifeLM at age 17 as my first independent machine learning and research project. It started with conditional probability and a simple question about which character comes next. It grew into a language model trained from scratch, a collection of historical checkpoints, an independent report on causal interventions, and a Playground that runs the model in a browser.
+**Yusha Ali** built LifeLM at age 17 as his first independent machine learning and research project. It started with conditional probability and a simple question about which character comes next. It grew into a language model trained from scratch, a collection of historical checkpoints, an independent report on causal interventions, and a Playground that runs the model in a browser.
 
 [![Source release](https://img.shields.io/badge/release-v0.2.0-28784f)](https://github.com/Yusha5757/LifeLM/releases/tag/v0.2.0)
 [![LifeLM checks](https://github.com/Yusha5757/LifeLM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Yusha5757/LifeLM/actions/workflows/ci.yml)
@@ -38,11 +38,11 @@ A job can produce multiple records. Prompt variants, seeds, checkpoints and repe
 
 ### LifeLM v0.1, Week 1 · Count the next character
 
-I began by preparing a corpus, building a character vocabulary and writing mappings between symbols and integer IDs. The unigram model counted characters over the whole corpus. The bigram model counted outgoing transitions for each character and normalized them to estimate the probability of the next character given the current one. Sampling a character and using it as the next input made the predictor autoregressive. A bigram could learn that some transitions were common, but its one-character memory discarded the rest of the prefix. [Tokenizer](legacy/education/src/tokenizer.py) · [Statistical model](legacy/education/src/ngram.py) · [Week 1 commit](https://github.com/Yusha5757/LifeLM/commit/f83dd73)
+The first stage involved preparing a corpus, building a character vocabulary and writing mappings between symbols and integer IDs. The unigram model counted characters over the whole corpus. The bigram model counted outgoing transitions for each character and normalized them to estimate the probability of the next character given the current one. Sampling a character and using it as the next input made the predictor autoregressive. A bigram could learn that some transitions were common, but its one-character memory discarded the rest of the prefix. [Tokenizer](legacy/education/src/tokenizer.py) · [Statistical model](legacy/education/src/ngram.py) · [Week 1 commit](https://github.com/Yusha5757/LifeLM/commit/f83dd73)
 
 ### LifeLM v0.1, Week 2 · Learn a classifier
 
-I converted each sliding character window into a supervised example whose target was the character immediately after it. A sparse, position-specific one-hot representation fed a scikit-learn logistic regression classifier. Its fitted coefficients let several positions influence the predicted distribution, and sampling from that distribution produced continuations. The classifier was more expressive than a table of bigram counts. Its features still expected a fixed window and its weights acted on hand-defined inputs. That made learned vector representations worth exploring. [Example construction](legacy/education/src/supervised_data.py) · [Scikit-learn implementation](legacy/education/src/sklearn_lm.py) · [Week 2 commit](https://github.com/Yusha5757/LifeLM/commit/c52b7ed)
+Each sliding character window was converted into a supervised example whose target was the character immediately after it. A sparse, position-specific one-hot representation fed a scikit-learn logistic regression classifier. Its fitted coefficients let several positions influence the predicted distribution, and sampling from that distribution produced continuations. The classifier was more expressive than a table of bigram counts. Its features still expected a fixed window and its weights acted on hand-defined inputs. That made learned vector representations worth exploring. [Example construction](legacy/education/src/supervised_data.py) · [Scikit-learn implementation](legacy/education/src/sklearn_lm.py) · [Week 2 commit](https://github.com/Yusha5757/LifeLM/commit/c52b7ed)
 
 ### LifeLM v0.1, Week 3 · Compute attention in NumPy
 
@@ -88,7 +88,7 @@ Checkpoint identity later became its own engineering problem. Four converted fil
 
 ## Research
 
-In **_Causal Interventions and Behavior in LifeLM, a 99.6 Million Parameter Language Model_**, I asked how a model can show measurable internal predictive structure and favor a correct continuation when scored directly, yet fail to produce that answer when decoding freely. This is an independent technical report. [Paper PDF](https://zenodo.org/records/25364437/files/LifeLM_Yusha_Ali_Paper.pdf?download=1) · [Supplement PDF](https://zenodo.org/records/25364437/files/LifeLM_Yusha_Ali_Supplement.pdf?download=1) · [Published aggregates](research/data/) · [Figure and validation scripts](research/scripts/)
+In **_Causal Interventions and Behavior in LifeLM, a 99.6 Million Parameter Language Model_**, the study examines how a model can show measurable internal predictive structure and favor a correct continuation when scored directly, yet fail to produce that answer when decoding freely. This is an independent technical report. [Paper PDF](https://zenodo.org/records/25364437/files/LifeLM_Yusha_Ali_Paper.pdf?download=1) · [Supplement PDF](https://zenodo.org/records/25364437/files/LifeLM_Yusha_Ali_Supplement.pdf?download=1) · [Published aggregates](research/data/) · [Figure and validation scripts](research/scripts/)
 
 The program compares matched checkpoint outputs and public benchmarks, then intervenes on a selected model. Zero and mean head ablations, component removals and head-pair interventions ask how changing a computation affects target loss. Residual-stream and head patching restore clean activations in corrupted runs to test what information can rescue a prediction. Context and induction-like experiments put these tests on controlled prompts. The supplementary attention sweep contains 61,440 head–prompt–mode cases within this wider research program.
 
@@ -192,4 +192,4 @@ LifeLM generates inconsistent answers. The research tests narrow tasks and the b
 
 The [original source](LICENSE) and [published model artifacts](https://huggingface.co/Yusha7878/LifeLM) use Apache 2.0 to the extent of the author’s rights. The original published paper, aggregate data and figures use [CC BY 4.0](research/LICENSE.md). Third-party material retains its own terms. The private training corpus is outside the public release.
 
-I built LifeLM to follow one idea from counting the next character to training a model, testing what changes its predictions and making it usable on someone else’s device. I wanted the public record to include the early implementations and the failures, because both explain the questions I ended up asking.
+LifeLM was built to follow one idea from counting the next character to training a model, testing what changes its predictions and making it usable on someone else’s device. The aim was for the public record to include the early implementations and the failures, because both explain the questions that shaped the research.
